@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Blood Donor Finder</title>
+<link rel="stylesheet" href="css/styleAyan.css">
+</head>
+<body>
+<div class="topnav">
+<span class="brand">Blood Donor Finder</span>
+<div class="links">
+<a href="home.html">Home</a>
+<a href="donors.html">Find Donor</a>
+<a href="blood-request.html">New Request</a>
+<a href="respond-requests.html">Respond Requests</a>
+<a href="user-requests.html">User Requests</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="admin-dashboard.html">Admin</a>
+<a href="login.html" id="loginLink">Login</a>
+<a href="login.html" id="logoutLink">Logout</a>
+</div>
+</div>
+
+<main>
+<h2>Admin Dashboard</h2>
+<p><span class="btn">Welcome Admin</span></p>
+
+<div class="row">
+<div class="card stat-card">
+<h3>Total Donors</h3>
+<p><strong>8</strong></p>
+</div>
+<div class="card stat-card">
+<h3>Active Requests</h3>
+<p><strong>4</strong></p>
+</div>
+<div class="card stat-card">
+<h3>Fulfilled</h3>
+<p><strong>1</strong></p>
+</div>
+</div>
+
+<h3>Quick charts</h3>
+<div class="row">
+<div class="card chart-card">
+<h3>Donations by month</h3>
+<div id="monthChart">
+<div class="chart-row"><span class="chart-label">2026-07</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">1</span></div>
+<div class="chart-row"><span class="chart-label">2026-06</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">1</span></div>
+</div>
+</div>
+<div class="card chart-card">
+<h3>Requests by District</h3>
+<div id="districtChart">
+<div class="chart-row"><span class="chart-label">Dhaka</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">1</span></div>
+<div class="chart-row"><span class="chart-label">Chattogram</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">1</span></div>
+<div class="chart-row"><span class="chart-label">Sylhet</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">1</span></div>
+<div class="chart-row"><span class="chart-label">Khulna</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">1</span></div>
+<div class="chart-row"><span class="chart-label">Rajshahi</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">1</span></div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Manage</h3>
+<p>
+<a class="btn" href="manage-donors.html">Manage Donors</a>
+<a class="btn" href="manage-requests.html">Manage Requests</a>
+</p>
+</div>
+
+<div class="card">
+<h3>Add Partner Hospital</h3>
+<form id="hospitalForm" novalidate>
+<label for="hospitalName">Hospital name</label>
+<input type="text" id="hospitalName" placeholder="Hospital name">
+<span class="error" id="hospitalNameError"></span>
+<label for="hospitalDistrict">District</label>
+<select id="hospitalDistrict">
+<option value="">Select district</option>
+<option>Dhaka</option>
+<option>Chattogram</option>
+<option>Sylhet</option>
+<option>Khulna</option>
+<option>Rajshahi</option>
+<option>Barishal</option>
+</select>
+<span class="error" id="hospitalDistrictError"></span>
+<label for="hospitalPhone">Contact number</label>
+<input type="text" id="hospitalPhone" placeholder="01XXXXXXXXX">
+<span class="error" id="hospitalPhoneError"></span>
+<p><button class="btn" type="submit">Add Hospital</button></p>
+<p class="ok" id="hospitalOk"></p>
+</form>
+<p id="hospitalList"></p>
+</div>
+
+<div class="card">
+<h3>Post Announcement</h3>
+<form id="announcementForm" novalidate>
+<label for="announcementTitle">Title</label>
+<input type="text" id="announcementTitle" placeholder="Announcement title">
+<span class="error" id="announcementTitleError"></span>
+<label for="announcementText">Message</label>
+<textarea id="announcementText" placeholder="Announcement message"></textarea>
+<span class="error" id="announcementTextError"></span>
+<p><button class="btn" type="submit">Post Announcement</button></p>
+<p class="ok" id="announcementOk"></p>
+</form>
+<div id="announcementList"></div>
+</div>
+
+<div class="card">
+<h3>Add Blood Camp / Event</h3>
+<form id="campForm" novalidate>
+<label for="campName">Camp name</label>
+<input type="text" id="campName" placeholder="Camp name">
+<span class="error" id="campNameError"></span>
+<label for="campDistrict">District</label>
+<select id="campDistrict">
+<option value="">Select district</option>
+<option>Dhaka</option>
+<option>Chattogram</option>
+<option>Sylhet</option>
+<option>Khulna</option>
+<option>Rajshahi</option>
+<option>Barishal</option>
+</select>
+<span class="error" id="campDistrictError"></span>
+<label for="campDate">Date</label>
+<input type="date" id="campDate">
+<span class="error" id="campDateError"></span>
+<p><button class="btn" type="submit">Add Camp</button></p>
+<p class="ok" id="campOk"></p>
+</form>
+<div id="campList"></div>
+</div>
+</main>
+<div hidden>Built by Aniruddha Bhadra Ayan (23-54862-3) | Group 10 | CSC 3215 Web Technologies, Fall 2026-27</div>
+
+<script src="js/appAyan.js"></script>
+<script src="js/validationAyan.js"></script>
+<script>
+
+function showLists() {
+  document.getElementById("hospitalList").textContent =
+    hospitals.length === 0 ? "No partner hospitals added yet." : hospitals.length + " partner hospital(s) added.";
+}
+
+function showAnnouncements() {
+  var box = document.getElementById("announcementList");
+  box.innerHTML = "";
+  if (announcements.length === 0) {
+    box.textContent = "No announcements posted yet.";
+    return;
+  }
+  for (var i = 0; i < announcements.length; i++) {
+    var a = announcements[i];
+    var item = document.createElement("div");
+    item.innerHTML =
+      "<p><strong>" + a.title + "</strong></p>" +
+      "<p>" + a.text + "</p>" +
+      '<p><button class="btn" type="button" onclick="removeAnnouncement(' + a.id + ')">Remove</button></p>';
+    box.appendChild(item);
+  }
+}
+
+function removeAnnouncement(id) {
+  for (var i = 0; i < announcements.length; i++) {
+    if (announcements[i].id === id) {
+      announcements.splice(i, 1);
+    }
+  }
+  showAnnouncements();
+}
+
+function showCamps() {
+  var box = document.getElementById("campList");
+  box.innerHTML = "";
+  if (camps.length === 0) {
+    box.textContent = "No blood camps added yet.";
+    return;
+  }
+  for (var i = 0; i < camps.length; i++) {
+    var c = camps[i];
+    var item = document.createElement("div");
+    item.innerHTML =
+      "<p><strong>" + c.name + "</strong></p>" +
+      "<p>" + c.district + " - " + c.date + "</p>" +
+      '<p><button class="btn" type="button" onclick="removeCamp(' + c.id + ')">Remove</button></p>';
+    box.appendChild(item);
+  }
+}
+
+function removeCamp(id) {
+  for (var i = 0; i < camps.length; i++) {
+    if (camps[i].id === id) {
+      camps.splice(i, 1);
+    }
+  }
+  showCamps();
+}
+
+document.getElementById("hospitalForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+  var ok = true;
+  if (!validNotEmpty("hospitalName", "Hospital name is needed.")) { ok = false; }
+  if (!validSelect("hospitalDistrict", "Choose a district.")) { ok = false; }
+  if (!validPhone("hospitalPhone")) { ok = false; }
+  if (!ok) { return; }
+  hospitals.push({
+    id: nextId(hospitals),
+    name: document.getElementById("hospitalName").value.trim(),
+    district: document.getElementById("hospitalDistrict").value,
+    phone: document.getElementById("hospitalPhone").value.trim()
+  });
+  document.getElementById("hospitalOk").textContent = "Hospital added.";
+  document.getElementById("hospitalForm").reset();
+  showLists();
+});
+
+document.getElementById("announcementForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+  var ok = true;
+  if (!validNotEmpty("announcementTitle", "A title is needed.")) { ok = false; }
+  if (!validNotEmpty("announcementText", "Write the announcement message.")) { ok = false; }
+  if (!ok) { return; }
+  announcements.push({
+    id: nextId(announcements),
+    title: document.getElementById("announcementTitle").value.trim(),
+    text: document.getElementById("announcementText").value.trim()
+  });
+  document.getElementById("announcementOk").textContent = "Announcement posted.";
+  document.getElementById("announcementForm").reset();
+  showAnnouncements();
+});
+
+document.getElementById("campForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+  var ok = true;
+  if (!validNotEmpty("campName", "Camp name is needed.")) { ok = false; }
+  if (!validSelect("campDistrict", "Choose a district.")) { ok = false; }
+  if (!validNotEmpty("campDate", "Choose the camp date.")) { ok = false; }
+  if (!ok) { return; }
+  camps.push({
+    id: nextId(camps),
+    name: document.getElementById("campName").value.trim(),
+    district: document.getElementById("campDistrict").value,
+    date: document.getElementById("campDate").value
+  });
+  document.getElementById("campOk").textContent = "Blood camp added.";
+  document.getElementById("campForm").reset();
+  showCamps();
+});
+
+showLists();
+showAnnouncements();
+showCamps();
+</script>
+<footer><p>Created by Aniruddha Bhadra Ayan</p></footer>
+</body>
+</html>

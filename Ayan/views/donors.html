@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Donors — Blood Donor Finder</title>
+<link rel="stylesheet" href="css/styleAyan.css">
+</head>
+<body>
+<div class="topnav">
+<span class="brand">Blood Donor Finder</span>
+<div class="links">
+<a href="home.html">Home</a>
+<a href="donors.html">Find Donor</a>
+<a href="blood-request.html">New Request</a>
+<a href="respond-requests.html">Respond Requests</a>
+<a href="user-requests.html">User Requests</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="admin-dashboard.html">Admin</a>
+<a href="login.html" id="loginLink">Login</a>
+<a href="login.html" id="logoutLink">Logout</a>
+</div>
+</div>
+
+<main>
+<div class="card">
+<h2>Our Donors</h2>
+<p>Here are some available donors in the directory.</p>
+
+<div class="card filter-row">
+<label for="bloodFilter">Blood Type</label>
+<select id="bloodFilter">
+<option value="">All</option>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>O+</option>
+<option>O-</option>
+<option>AB+</option>
+<option>AB-</option>
+</select>
+<label for="districtFilter">District</label>
+<select id="districtFilter">
+<option value="">All</option>
+<option>Dhaka</option>
+<option>Chattogram</option>
+<option>Sylhet</option>
+<option>Khulna</option>
+<option>Rajshahi</option>
+<option>Barishal</option>
+</select>
+<button class="btn" type="button" id="searchBtn">Search</button>
+</div>
+
+<div class="row" id="donorList"></div>
+<p id="noResult"></p>
+</div>
+</main>
+<div hidden>Built by Aniruddha Bhadra Ayan (23-54862-3) | Group 10 | CSC 3215 Web Technologies, Fall 2026-27</div>
+
+<script src="js/appAyan.js"></script>
+<script>
+
+var fromHome = getParam("blood");
+if (fromHome !== null) {
+  document.getElementById("bloodFilter").value = fromHome;
+}
+
+function showDonors() {
+  var blood = document.getElementById("bloodFilter").value;
+  var district = document.getElementById("districtFilter").value;
+  var list = document.getElementById("donorList");
+  list.innerHTML = "";
+  var shown = 0;
+
+  for (var i = 0; i < donors.length; i++) {
+    var d = donors[i];
+    if (blood !== "" && d.blood !== blood) { continue; }
+    if (district !== "" && d.district !== district) { continue; }
+    shown++;
+
+    var available = isEligible(d.lastDonation);
+    var badge = available
+      ? '<span class="badge badge-active">Available</span>'
+      : '<span class="badge badge-pending">Not eligible yet</span>';
+    var verified = d.verified ? " ✅ Verified" : "";
+
+    var card = document.createElement("div");
+    card.className = "card donor-card";
+    card.innerHTML =
+      '<div class="avatar">' + d.name.substring(0, 1) + "</div>" +
+      "<h3>" + d.name + verified + "</h3>" +
+      '<p><span class="blood-badge">' + d.blood + "</span></p>" +
+      "<p>📍 " + d.district + "</p>" +
+      "<p>📞 " + d.phone + "</p>" +
+      "<p>Last donation: " + d.lastDonation + "</p>" +
+      "<p>" + badge + "</p>" +
+      '<p><a class="btn btn-green" href="contactdonor.html">Contact</a> ' +
+      '<a class="btn btn-grey" href="donor-details.html">Details</a></p>';
+    list.appendChild(card);
+  }
+
+  document.getElementById("noResult").textContent =
+    shown === 0 ? "No donors match these filters." : shown + " donor(s) found.";
+}
+
+document.getElementById("searchBtn").addEventListener("click", showDonors);
+showDonors();
+</script>
+<footer><p>Created by Aniruddha Bhadra Ayan</p></footer>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Requests — Blood Donor Finder</title>
+<link rel="stylesheet" href="css/styleAyan.css">
+</head>
+<body>
+<div class="topnav">
+<span class="brand">Blood Donor Finder</span>
+<div class="links">
+<a href="home.html">Home</a>
+<a href="donors.html">Find Donor</a>
+<a href="blood-request.html">New Request</a>
+<a href="respond-requests.html">Respond Requests</a>
+<a href="user-requests.html">User Requests</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="admin-dashboard.html">Admin</a>
+<a href="login.html" id="loginLink">Login</a>
+<a href="login.html" id="logoutLink">Logout</a>
+</div>
+</div>
+
+<main>
+<div class="card">
+<h2>Manage Requests</h2>
+
+<div class="card filter-row">
+<label for="searchText">Search</label>
+<input class="search-box" type="text" id="searchText" placeholder="Search patient or hospital">
+</div>
+<p id="requestCount"></p>
+
+<table>
+<thead>
+<tr>
+<th>Patient Name</th>
+<th>Hospital Name</th>
+<th>Blood Type</th>
+<th>District</th>
+<th>Date</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="requestTable"></tbody>
+</table>
+<p id="noResult"></p>
+</div>
+</main>
+<div hidden>Built by Aniruddha Bhadra Ayan (23-54862-3) | Group 10 | CSC 3215 Web Technologies, Fall 2026-27</div>
+
+<script src="js/appAyan.js"></script>
+<script>
+
+function badgeClass(status) {
+  if (status === "Fulfilled") { return "badge-fulfilled"; }
+  if (status === "Approved") { return "badge-active"; }
+  if (status === "Removed") { return "badge-removed"; }
+  return "badge-pending";
+}
+
+function showRequests() {
+  var search = document.getElementById("searchText").value.trim().toLowerCase();
+  var body = document.getElementById("requestTable");
+  body.innerHTML = "";
+  var shown = 0;
+
+  for (var i = 0; i < requests.length; i++) {
+    var r = requests[i];
+    if (search !== "") {
+      var haystack = (r.patient + " " + r.hospital + " " + r.blood).toLowerCase();
+      if (haystack.indexOf(search) === -1) { continue; }
+    }
+    shown++;
+
+    var approveBtn = '<button class="btn btn-grey" type="button" disabled>Approve</button>';
+    var fulfillBtn = '<button class="btn btn-grey" type="button" disabled>Fulfill</button>';
+    var disapproveBtn = '<button class="btn btn-grey" type="button" disabled>Disapprove</button>';
+    var removeBtn = '<button class="btn btn-grey" type="button" disabled>Remove</button>';
+    if (r.status === "Pending") {
+      approveBtn = '<button class="btn btn-blue" type="button" onclick="setStatus(' + r.id + ', \'Approved\')">Approve</button>';
+      removeBtn = '<button class="btn" type="button" onclick="removeRequest(' + r.id + ')">Remove</button>';
+    }
+    if (r.status === "Approved") {
+      fulfillBtn = '<button class="btn btn-green" type="button" onclick="fulfillRequest(' + r.id + ')">Fulfill</button>';
+      disapproveBtn = '<button class="btn btn-red" type="button" onclick="disapproveRequest(' + r.id + ')">Disapprove</button>';
+      removeBtn = '<button class="btn" type="button" onclick="removeRequest(' + r.id + ')">Remove</button>';
+    }
+    if (r.status === "Fulfilled") {
+      removeBtn = '<button class="btn" type="button" onclick="removeRequest(' + r.id + ')">Remove</button>';
+    }
+
+    var row = document.createElement("tr");
+    row.innerHTML =
+      "<td>" + r.patient + "</td>" +
+      "<td>" + r.hospital + "</td>" +
+      '<td><span class="blood-badge">' + r.blood + "</span></td>" +
+      "<td>" + r.district + "</td>" +
+      "<td>" + r.dateNeeded + "</td>" +
+      '<td><span class="badge ' + badgeClass(r.status) + '">' + r.status + "</span></td>" +
+      "<td>" + approveBtn + "<br>" + fulfillBtn + "<br>" + disapproveBtn + "<br>" + removeBtn + "</td>";
+    body.appendChild(row);
+  }
+
+  document.getElementById("requestCount").textContent = shown + " request(s) shown.";
+  document.getElementById("noResult").textContent =
+    shown === 0 ? "No requests match this search." : "";
+}
+
+function setStatus(id, status) {
+  for (var i = 0; i < requests.length; i++) {
+    if (requests[i].id === id) { requests[i].status = status; }
+  }
+  showRequests();
+}
+
+function fulfillRequest(id) {
+  var done = null;
+  for (var i = 0; i < requests.length; i++) {
+    if (requests[i].id === id) {
+      requests[i].status = "Fulfilled";
+      done = requests[i];
+    }
+  }
+  if (done !== null) {
+    confirmations.push({
+      id: nextId(confirmations),
+      requestId: done.id,
+      patient: done.patient,
+      blood: done.blood,
+      hospital: done.hospital
+    });
+  }
+  showRequests();
+}
+
+function disapproveRequest(id) {
+  for (var i = 0; i < requests.length; i++) {
+    if (requests[i].id === id) { requests[i].status = "Pending"; }
+  }
+  showRequests();
+}
+
+function removeRequest(id) {
+  for (var i = 0; i < requests.length; i++) {
+    if (requests[i].id === id) { requests[i].status = "Removed"; }
+  }
+  showRequests();
+}
+
+document.getElementById("searchText").addEventListener("input", showRequests);
+showRequests();
+</script>
+<footer><p>Created by Aniruddha Bhadra Ayan</p></footer>
+</body>
+</html>

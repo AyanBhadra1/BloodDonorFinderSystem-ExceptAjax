@@ -1,0 +1,126 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: #F1F1F1;
+  font-family: Arial, sans-serif;
+}
+
+
+.topnav {
+  overflow: hidden;
+  background-color: #B5122B;
+}
+.brand {
+  float: left;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  padding: 18px 30px;
+}
+.links { float: right; }
+.links a {
+  float: left;
+  display: block;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  padding: 24px 12px;
+}
+.links a:hover { background-color: #8E0F22; }
+.links .logout {
+  margin: 14px 20px 0 10px;
+  padding: 10px 18px;
+  border: 1px solid white;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+
+.page {
+  width: 1100px;
+  margin: 0 auto 40px auto;
+}
+h1 { margin: 30px 0 4px 0; font-size: 36px; }
+h2 { margin: 0 0 4px 0; }
+.sub { color: gray; margin: 0 0 16px 0; }
+
+.card {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px #ccc;
+}
+
+
+.btn {
+  display: inline-block;
+  padding: 12px 36px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  background-color: #B5122B;
+  color: white;
+  border: none;
+}
+.btn:hover { background-color: #8E0F22; }
+
+
+.top { overflow: hidden; margin-bottom: 14px; }
+.btn.post {
+  float: right;
+  padding: 10px 20px;
+  margin: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #ddd;
+}
+th {
+  background-color: #f1f1f1;
+  text-align: left;
+  padding: 14px 12px;
+  font-size: 14px;
+}
+td {
+  padding: 14px 12px;
+  border-top: 1px solid #ddd;
+  font-size: 14px;
+}
+.pname { font-weight: bold; }
+tbody tr:hover { background-color: #fff5f6; }
+
+.blood {
+  display: inline-block;
+  background-color: #B5122B;
+  color: white;
+  font-weight: bold;
+  padding: 5px 14px;
+  border-radius: 14px;
+}
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+}
+.pending { background-color: #fdf0c8; 
+  color: #8a6d00; }
+.done { background-color: #d4f1dc; 
+  color: green; }
+.progress { background-color: #d6eaf8; 
+  color: #1a5fb4; }
+
+.view {
+  padding: 8px 22px;
+  background-color: #f8f8f8;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.view:hover { background-color: #eee; }

@@ -1,0 +1,127 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: #F1F1F1;
+  font-family: Arial, sans-serif;
+}
+
+
+.topnav {
+  overflow: hidden;
+  background-color: #B5122B;
+}
+.brand {
+  float: left;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  padding: 18px 30px;
+}
+.links { float: right; }
+.links a {
+  float: left;
+  display: block;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  padding: 24px 12px;
+}
+.links a:hover { background-color: #8E0F22; }
+.links .logout {
+  margin: 14px 20px 0 10px;
+  padding: 10px 18px;
+  border: 1px solid white;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+
+.page {
+  width: 640px;
+  margin: 0 auto 40px auto;
+}
+h1 {
+  text-align: center;
+  margin: 30px 0 4px 0;
+  font-size: 34px;
+}
+.sub {
+  text-align: center;
+  color: gray;
+  margin: 0 0 24px 0;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 2px 8px #ccc;
+}
+
+
+.profile {
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.avatar {
+  float: left;
+  width: 96px;
+  height: 96px;
+  margin-right: 28px;
+  background-color: #fcd5d8;
+  border: 3px solid #B5122B;
+  border-radius: 50%;
+}
+.who { padding-top: 18px; }
+.name {
+  font-size: 26px;
+  font-weight: bold;
+  margin-right: 12px;
+}
+
+.type {
+  color: gray;
+  margin-top: 8px;
+  font-size: 17px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+td {
+  padding: 14px 8px;
+  border-top: 1px solid #ddd;
+  font-size: 16px;
+}
+.label { color: gray; width: 200px; }
+.value { font-weight: bold; }
+
+
+.contact {
+  display: block;
+  margin-top: 20px;
+  padding: 16px;
+  background-color: #B5122B;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+.donor-info {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px 16px 16px;
+  margin: 16px 0 20px 0;
+}
+.donor-info legend {
+  padding: 0 8px;
+  color: #B5122B;
+  font-weight: bold;
+}
+.contact:hover { background-color: #8E0F22; }

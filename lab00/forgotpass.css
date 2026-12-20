@@ -1,0 +1,128 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #F5F7F9;
+  color: #172033;
+  font-family: Arial, sans-serif;
+}
+
+.topnav {
+  overflow: hidden;
+  background: #B5122B;
+}
+
+.brand {
+  float: left;
+  padding: 18px 30px;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.links {
+  float: right;
+}
+
+.links a {
+  float: left;
+  padding: 24px 12px;
+  color: white;
+  text-decoration: none;
+}
+
+.links a:hover {
+  background: #8E0F22;
+}
+
+.page {
+  width: 100%;
+  max-width: 740px;
+  margin: 108px auto;
+  padding: 0 16px;
+}
+
+.card {
+  padding: 48px 44px;
+  border: 1px solid #e1e5e9;
+  border-radius: 12px;
+  background: white;
+}
+
+h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 44px;
+}
+
+.sub {
+  margin: 18px 0 48px;
+  color: #667085;
+  text-align: center;
+  font-size: 21px;
+}
+
+fieldset {
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 24px;
+  color: #B5122B;
+  font-weight: bold;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  height: 66px;
+  padding: 0 20px;
+  border: 1px solid #d5dbe2;
+  border-radius: 10px;
+  font-size: 18px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #B5122B;
+}
+
+.reset-btn {
+  width: 100%;
+  margin-top: 22px;
+  padding: 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #B5122B;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  background: #8E0F22;
+}
+
+.back-link {
+  display: block;
+  margin-top: 25px;
+  color: #B5122B;
+  text-align: center;
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,173 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #F1F5F8;
+  color: #1c2b4a;
+  font-family: Arial, sans-serif;
+}
+
+.topnav {
+  overflow: hidden;
+  background: #B5122B;
+}
+
+.brand {
+  float: left;
+  padding: 18px 30px;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.links {
+  float: right;
+}
+
+.links a {
+  float: left;
+  padding: 24px 12px;
+  color: white;
+  text-decoration: none;
+}
+
+.links a:hover {
+  background: #8E0F22;
+}
+
+.links .logout {
+  margin: 14px 20px 0 10px;
+  padding: 10px 18px;
+  border: 1px solid white;
+  border-radius: 6px;
+}
+
+.page {
+  width: 860px;
+  margin: 40px auto;
+}
+
+.page-head,
+.card-head {
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.heading,
+.card-title {
+  float: left;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 38px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.sub {
+  margin: 0;
+  color: #667085;
+}
+
+.add-btn {
+  float: right;
+  margin-top: 8px;
+  padding: 15px 25px;
+  border-radius: 6px;
+  background: #B5122B;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.card {
+  padding: 25px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: white;
+}
+
+.total {
+  float: right;
+  width: 160px;
+  padding: 12px;
+  border-radius: 6px;
+  background: #F1F5F8;
+  text-align: center;
+}
+
+.total strong {
+  display: block;
+  color: #B5122B;
+  font-size: 30px;
+}
+
+fieldset {
+  padding: 10px 16px 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+legend {
+  padding: 0 8px;
+  color: #B5122B;
+  font-weight: bold;
+}
+
+.history {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.history td {
+  padding: 7px 0;
+  vertical-align: middle;
+}
+
+.date {
+  width: 130px;
+}
+
+.marker {
+  width: 45px;
+  text-align: center;
+}
+
+.dot {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #B5122B;
+}
+
+.record {
+  overflow: hidden;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.record strong {
+  font-size: 17px;
+}
+
+.record p {
+  margin: 8px 0 0;
+  color: #48566B;
+}
+
+.blood-group {
+  float: right;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #F9DCDF;
+  color: #B5122B;
+  font-weight: bold;
+}

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Donors — Blood Donor Finder</title>
+<link rel="stylesheet" href="css/styleAyan.css">
+</head>
+<body>
+<div class="topnav">
+<span class="brand">Blood Donor Finder</span>
+<div class="links">
+<a href="home.html">Home</a>
+<a href="donors.html">Find Donor</a>
+<a href="blood-request.html">New Request</a>
+<a href="respond-requests.html">Respond Requests</a>
+<a href="user-requests.html">User Requests</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="admin-dashboard.html">Admin</a>
+<a href="login.html" id="loginLink">Login</a>
+<a href="login.html" id="logoutLink">Logout</a>
+</div>
+</div>
+
+<main>
+<div class="card">
+<h2>Manage Donors</h2>
+<p><button class="btn" type="button" onclick="openAdd()">Add Donor</button></p>
+
+<div class="card filter-row">
+<label for="searchName">Search</label>
+<input class="search-box" type="text" id="searchName" placeholder="Search by name">
+<label for="districtFilter">District</label>
+<select class="search-select" id="districtFilter">
+<option value="">All</option>
+<option>Dhaka</option>
+<option>Chattogram</option>
+<option>Sylhet</option>
+<option>Khulna</option>
+<option>Rajshahi</option>
+<option>Barishal</option>
+</select>
+</div>
+<p id="donorCount"></p>
+
+<table>
+<thead>
+<tr>
+<th>Donor Name</th>
+<th>Blood Group</th>
+<th>District</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="donorTable"></tbody>
+</table>
+
+<div class="card" id="editBox" hidden>
+<h3 id="editTitle">Edit Donor</h3>
+<form id="editForm" novalidate>
+<input type="hidden" id="editId">
+<label for="editName">Full name</label>
+<input type="text" id="editName">
+<span class="error" id="editNameError"></span>
+<label for="editBlood">Blood group</label>
+<select id="editBlood">
+<option value="">Select blood group</option>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>O+</option>
+<option>O-</option>
+<option>AB+</option>
+<option>AB-</option>
+</select>
+<span class="error" id="editBloodError"></span>
+<label for="editDistrict">District</label>
+<select id="editDistrict">
+<option value="">Select district</option>
+<option>Dhaka</option>
+<option>Chattogram</option>
+<option>Sylhet</option>
+<option>Khulna</option>
+<option>Rajshahi</option>
+<option>Barishal</option>
+</select>
+<span class="error" id="editDistrictError"></span>
+<label for="editPhone">Contact number</label>
+<input type="text" id="editPhone">
+<span class="error" id="editPhoneError"></span>
+<label for="editLastDonation">Last donation date</label>
+<input type="date" id="editLastDonation">
+<span class="error" id="editLastDonationError"></span>
+<p>
+<button class="btn" type="submit" id="saveEditBtn">Save Changes</button>
+<button class="btn btn-grey" type="button" onclick="closeEdit()">Cancel</button>
+</p>
+<p class="ok" id="editOk"></p>
+</form>
+</div>
+</div>
+</main>
+<div hidden>Built by Aniruddha Bhadra Ayan (23-54862-3) | Group 10 | CSC 3215 Web Technologies, Fall 2026-27</div>
+
+<script src="js/appAyan.js"></script>
+<script src="js/validationAyan.js"></script>
+<script>
+
+function donorStatus(d) {
+  if (d.blocked) { return "Blocked"; }
+  return d.verified ? "Verified" : "Pending";
+}
+
+function statusBadge(status) {
+  if (status === "Verified") { return "badge-active"; }
+  if (status === "Pending") { return "badge-pending"; }
+  return "";
+}
+
+function showDonors() {
+  var search = document.getElementById("searchName").value.trim().toLowerCase();
+  var district = document.getElementById("districtFilter").value;
+  var body = document.getElementById("donorTable");
+  body.innerHTML = "";
+  var shown = 0;
+
+  for (var i = 0; i < donors.length; i++) {
+    var d = donors[i];
+    if (search !== "" && d.name.toLowerCase().indexOf(search) === -1) { continue; }
+    if (district !== "" && d.district !== district) { continue; }
+    shown++;
+
+    var status = donorStatus(d);
+    var blockLabel = d.blocked ? "Unblock" : "Block";
+    var row = document.createElement("tr");
+    row.innerHTML =
+      "<td>" + d.name + "</td>" +
+      '<td><span class="blood-badge">' + d.blood + "</span></td>" +
+      "<td>" + d.district + "</td>" +
+      '<td><span class="badge ' + statusBadge(status) + '">' + status + "</span></td>" +
+      '<td><button class="btn btn-blue" type="button" onclick="openEdit(' + d.id + ')">Edit</button> ' +
+      '<button class="btn" type="button" onclick="toggleBlock(' + d.id + ')">' + blockLabel + "</button> " +
+      '<button class="btn" type="button" onclick="removeDonor(' + d.id + ')">Remove</button></td>';
+    body.appendChild(row);
+  }
+
+  document.getElementById("donorCount").textContent = shown + " donor(s) shown.";
+}
+
+function openAdd() {
+  document.getElementById("editId").value = "";
+  document.getElementById("editName").value = "";
+  document.getElementById("editBlood").value = "";
+  document.getElementById("editDistrict").value = "";
+  document.getElementById("editPhone").value = "";
+  document.getElementById("editLastDonation").value = "";
+  clearError("editName");
+  clearError("editBlood");
+  clearError("editDistrict");
+  clearError("editPhone");
+  clearError("editLastDonation");
+  document.getElementById("editOk").textContent = "";
+  document.getElementById("editTitle").textContent = "Add Donor";
+  document.getElementById("saveEditBtn").textContent = "Add Donor";
+  document.getElementById("editBox").removeAttribute("hidden");
+  document.getElementById("editBox").scrollIntoView();
+}
+
+function openEdit(id) {
+  for (var i = 0; i < donors.length; i++) {
+    if (donors[i].id === id) {
+      document.getElementById("editId").value = donors[i].id;
+      document.getElementById("editName").value = donors[i].name;
+      document.getElementById("editBlood").value = donors[i].blood;
+      document.getElementById("editDistrict").value = donors[i].district;
+      document.getElementById("editPhone").value = donors[i].phone;
+      document.getElementById("editLastDonation").value = donors[i].lastDonation;
+    }
+  }
+  document.getElementById("editOk").textContent = "";
+  document.getElementById("editTitle").textContent = "Edit Donor";
+  document.getElementById("saveEditBtn").textContent = "Save Changes";
+  document.getElementById("editBox").removeAttribute("hidden");
+  document.getElementById("editBox").scrollIntoView();
+}
+
+function closeEdit() {
+  document.getElementById("editBox").setAttribute("hidden", "");
+}
+
+function toggleBlock(id) {
+  for (var i = 0; i < donors.length; i++) {
+    if (donors[i].id === id) {
+      donors[i].blocked = !donors[i].blocked;
+    }
+  }
+  showDonors();
+}
+
+function removeDonor(id) {
+  for (var i = 0; i < donors.length; i++) {
+    if (donors[i].id === id) {
+      donors.splice(i, 1);
+    }
+  }
+  showDonors();
+}
+
+document.getElementById("editForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+  var ok = true;
+  if (!validNotEmpty("editName", "Donor name is needed.")) { ok = false; }
+  if (!validSelect("editBlood", "Choose a blood group.")) { ok = false; }
+  if (!validSelect("editDistrict", "Choose a district.")) { ok = false; }
+  if (!validPhone("editPhone")) { ok = false; }
+  if (!validNotEmpty("editLastDonation", "Choose the last donation date.")) { ok = false; }
+  if (!ok) { return; }
+
+  var id = Number(document.getElementById("editId").value);
+  if (document.getElementById("editId").value === "") {
+    donors.push({
+      id: nextId(donors),
+      name: document.getElementById("editName").value.trim(),
+      blood: document.getElementById("editBlood").value,
+      district: document.getElementById("editDistrict").value,
+      phone: document.getElementById("editPhone").value.trim(),
+      lastDonation: document.getElementById("editLastDonation").value,
+      verified: true,
+      blocked: false
+    });
+    document.getElementById("editOk").textContent = "Donor added.";
+    document.getElementById("editForm").reset();
+  } else {
+    for (var i = 0; i < donors.length; i++) {
+      if (donors[i].id === id) {
+        donors[i].name = document.getElementById("editName").value.trim();
+        donors[i].blood = document.getElementById("editBlood").value;
+        donors[i].district = document.getElementById("editDistrict").value;
+        donors[i].phone = document.getElementById("editPhone").value.trim();
+        donors[i].lastDonation = document.getElementById("editLastDonation").value;
+      }
+    }
+    document.getElementById("editOk").textContent = "Donor updated.";
+  }
+  showDonors();
+});
+
+document.getElementById("searchName").addEventListener("input", showDonors);
+document.getElementById("districtFilter").addEventListener("change", showDonors);
+showDonors();
+</script>
+<footer><p>Created by Aniruddha Bhadra Ayan</p></footer>
+</body>
+</html>

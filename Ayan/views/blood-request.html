@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Request — Blood Donor Finder</title>
+<link rel="stylesheet" href="css/styleAyan.css">
+</head>
+<body>
+<div class="topnav">
+<span class="brand">Blood Donor Finder</span>
+<div class="links">
+<a href="home.html">Home</a>
+<a href="donors.html">Find Donor</a>
+<a href="blood-request.html">New Request</a>
+<a href="respond-requests.html">Respond Requests</a>
+<a href="user-requests.html">User Requests</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="admin-dashboard.html">Admin</a>
+<a href="login.html" id="loginLink">Login</a>
+<a href="login.html" id="logoutLink">Logout</a>
+</div>
+</div>
+
+<main>
+<div class="card narrow">
+<h2>New Request</h2>
+<p>Fill in the details to request blood.</p>
+<form id="requestForm" novalidate>
+<div class="form-row">
+<div class="form-col">
+<label for="patient">Patient Name</label>
+<input type="text" id="patient" placeholder="Patient name">
+<span class="error" id="patientError"></span>
+</div>
+<div class="form-col">
+<label for="blood">Blood Group</label>
+<select id="blood">
+<option value="">Select blood group</option>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>O+</option>
+<option>O-</option>
+<option>AB+</option>
+<option>AB-</option>
+</select>
+<span class="error" id="bloodError"></span>
+</div>
+</div>
+
+<div class="form-row">
+<div class="form-col">
+<label for="hospital">Hospital Name</label>
+<input type="text" id="hospital" placeholder="Hospital name">
+<span class="error" id="hospitalError"></span>
+</div>
+<div class="form-col">
+<label for="district">District</label>
+<select id="district">
+<option value="">Select district</option>
+<option>Dhaka</option>
+<option>Chattogram</option>
+<option>Sylhet</option>
+<option>Khulna</option>
+<option>Rajshahi</option>
+<option>Barishal</option>
+</select>
+<span class="error" id="districtError"></span>
+</div>
+</div>
+
+<div class="form-row">
+<div class="form-col">
+<label for="dateNeeded">Date Needed</label>
+<input type="date" id="dateNeeded">
+<span class="error" id="dateNeededError"></span>
+</div>
+<div class="form-col">
+<label for="units">Units Needed</label>
+<input type="number" id="units" min="1" max="10" placeholder="e.g. 2">
+<span class="error" id="unitsError"></span>
+</div>
+</div>
+
+<label for="contact">Your Contact Number</label>
+<input type="text" id="contact" placeholder="01XXXXXXXXX">
+<span class="error" id="contactError"></span>
+
+<p><button class="btn btn-block" type="submit">Submit Request</button></p>
+<p class="ok" id="requestOk"></p>
+</form>
+</div>
+
+<div class="card side-panel narrow">
+<h3>Need Blood Quickly?</h3>
+<p>We help you reach donors fast and connect with them.</p>
+</div>
+</main>
+<div hidden>Built by Aniruddha Bhadra Ayan (23-54862-3) | Group 10 | CSC 3215 Web Technologies, Fall 2026-27</div>
+
+<script src="js/appAyan.js"></script>
+<script src="js/validationAyan.js"></script>
+<script>
+
+document.getElementById("requestForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  var ok = true;
+  if (!validNotEmpty("patient", "Patient name is needed.")) { ok = false; }
+  if (!validSelect("blood", "Choose a blood group.")) { ok = false; }
+  if (!validNotEmpty("hospital", "Hospital name is needed.")) { ok = false; }
+  if (!validSelect("district", "Choose a district.")) { ok = false; }
+  if (!validNotEmpty("dateNeeded", "Choose the date blood is needed.")) { ok = false; }
+  if (!validNotEmpty("units", "How many units are needed?")) { ok = false; }
+  if (!validPhone("contact")) { ok = false; }
+  if (!ok) { return; }
+
+  requests.push({
+    id: nextId(requests),
+    patient: document.getElementById("patient").value.trim(),
+    blood: document.getElementById("blood").value,
+    hospital: document.getElementById("hospital").value.trim(),
+    district: document.getElementById("district").value,
+    dateNeeded: document.getElementById("dateNeeded").value,
+    units: document.getElementById("units").value,
+    contact: document.getElementById("contact").value.trim(),
+    status: "Pending"
+  });
+  document.getElementById("requestOk").textContent = "Request submitted. Thank you.";
+  document.getElementById("requestForm").reset();
+});
+</script>
+<footer><p>Created by Aniruddha Bhadra Ayan</p></footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Blood Donor Finder</title>
+    <link rel="stylesheet" href="project.css">
+</head>
+<body class="page">
+
+    <div class="topnav">
+        <span class="brand">Blood Donor Finder</span>
+
+        <div class="links">
+            <a href="Home.html">Home</a>
+            <a href="signup.html">Sign up</a>
+            <a href="login.html">Login</a>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <form id="signupForm">
+
+            <h1 class="title-2">Sign Up</h1>
+
+            <label class="labeltext" for="fullname">Full Name</label>
+            <input class="inputbox" type="text" id="fullname" name="fullname" placeholder="Enter your full name">
+            <span id="errName" class="error"></span>
+
+            <label class="labeltext" for="email">Email</label>
+            <input class="inputbox" type="email" id="email" name="email" placeholder="Enter your email">
+            <span id="errEmail" class="error"></span>
+
+            <label class="labeltext" for="password">Password</label>
+            <input class="inputbox" type="password" id="password" name="password" placeholder="Enter your password">
+            <span id="errPassword" class="error"></span>
+
+            <label class="labeltext" for="confirm">Confirm Password</label>
+            <input class="inputbox" type="password" id="confirm" name="confirm" placeholder="Confirm your password">
+            <span id="errConfirm" class="error"></span>
+
+            <input type="submit" value="Sign Up" class="btn inputbox">
+
+            <p>Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+        </form>
+
+    </div>
+
+    <script src="project.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Eligibility - Blood Donor Finder</title>
+
+    <link rel="stylesheet" href="project.css">
+    
+</head>
+
+<body class="page-2">
+    <div class="topnav">
+
+        <span class="brand-2">Blood Donor Finder</span>
+
+        <div class="links-2">
+            <a href="home.html">Home</a>
+            <a href="eligibility.html">Eligibility</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="login.html">Login</a>
+
+    </div>
+
+    <h1 class="title-3">Am I Eligible to Donate Blood?</h1>
+
+    <p class="description">
+        Please fill out the details to check if you can become a donor and save lives.
+    </p>
+
+    <div class="container-2">
+
+       <form class="info" id="eligibilityForm" novalidate>
+
+            <h2>Basic Information</h2>
+
+            <label for="age">Age (Years):</label>
+            <input type="number" id="age" name="age"
+                   min="18" max="65" required>
+                   <span id="ageError" class="error-2"></span>
+
+            <label for="weight">Weight (kg):</label>
+            <input type="number" id="weight" name="weight"
+                   min="50" required>
+                   <span id="weightError" class="error-2"></span>
+            
+            
+                   <p>Gender:</p>
+
+            <input type="radio" id="male" name="gender"
+                   value="Male" required>
+            <label for="male">Male</label>
+
+            <input type="radio" id="female" name="gender"
+                   value="Female">
+            <label for="female">Female</label>
+            
+
+            <input type="radio" id="other" name="gender"
+                   value="Other">
+            <label for="other">Other</label>
+            <span id="genderError" class="error-2"></span>
+
+            <br><br>
+
+            <label for="blood_group">Blood Group:</label>
+
+            <select name="blood_group" id="blood_group" required>
+                <option value="">Select Blood Group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+            </select>
+            <span id="bloodError" class="error-2"></span>
+
+            <h2>Health & Lifestyle</h2>
+
+            <p>General Health Status:</p>
+
+            <input type="radio" name="health" value="Excellent" required>
+           <label for="excellent">Excellent</label>
+
+            <input type="radio" name="health" value="Good">
+            <label>Good</label>
+
+            <input type="radio" name="health" value="Fair">
+            <label>Fair</label>
+
+            <input type="radio" name="health" value="Poor">
+            <label>Poor</label>
+            <span id="healthError" class="error-2"></span>
+
+            <p>Have you donated blood in the last 3 months?</p>
+
+            <input type="radio" name="donated" value="Yes" required>
+            <label>Yes</label>
+
+            <input type="radio" name="donated" value="No">
+            <label>No</label>
+            <span id="donatedError" class="error-2"></span>
+
+            <p>Are you currently taking any medication or antibiotics?</p>
+
+            <input type="radio" name="medication" value="Yes" required>
+            <label>Yes</label>
+
+            <input type="radio" name="medication" value="No">
+            <label>No</label>
+            <span id="medicationError" class="error-2"></span>
+
+            <p>Have you had any major surgery, tattoo, or piercing in the last 6 months?</p>
+
+            <input type="radio" name="surgery" value="Yes" required>
+            <label>Yes</label>
+
+            <input type="radio" name="surgery" value="No">
+            <label>No</label>
+            <span id="surgeryError" class="error-2"></span>
+
+            <p>
+                <input type="checkbox" name="infection" value="Yes">
+                Do you have a cold, fever, or active infection today?
+            </p>
+            <span id="infectionError" class="error-2"></span>
+
+            <p>
+                <input type="checkbox" name="disease" value="Yes">
+                Have you ever had heart disease, cancer, or blood disease?
+            </p>
+            <span id="diseaseError" class="error-2"></span>
+
+            <h2>Declaration</h2>
+
+            <input type="checkbox" id="declaration"
+                   name="declaration" value="Agreed" required>
+
+            <label for="declaration">
+                I declare that the information provided is accurate
+                and true to the best of my knowledge.
+            </label>
+            <span id="declarationError" class="error-2"></span>
+
+            <br><br>
+
+            <button type="submit">Check Eligibility</button>
+
+            <button type="reset">Reset</button>
+
+        </form>
+
+        <div class="summary">
+
+            <h2>Eligibility Criteria Summary</h2>
+
+            <h3>Age:</h3>
+            <p>18 - 65 years</p>
+
+            <h3>Weight:</h3>
+            <p>Minimum 50 kg</p>
+
+            <h3>Last Donation:</h3>
+            <p>At least 90 days ago (for whole blood)</p>
+
+            <h3>Health:</h3>
+            <p>Must be in good general health</p>
+
+        </div>
+
+    </div>
+
+    <script src="project.js"></script>
+
+
+</body>
+</html>

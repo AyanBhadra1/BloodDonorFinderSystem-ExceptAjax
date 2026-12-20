@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback</title>
+
+    <link rel="stylesheet" href="project.css">
+</head>
+
+<body class="page">
+    <div class="topnav">
+
+        <span class="brand"> Blood Donor Finder</span>
+
+        <div class="links">
+            <a href="Home.html">Home</a>
+            <a href="Eligibity.html">Eligibility</a>
+            <a href="About.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="sign_up.html">sign_up</a>
+            <a href="login.css">Login</a>
+            <a href="dashboard.html">Dashboard</a>
+
+
+
+        </div>
+
+    </div>
+
+    <div class="container-3">
+
+        <h1 class="title">Your Feedback</h1>
+
+        <p class="description">
+            Your feedback helps us improve our Blood Donor Finder System.
+        </p>
+
+        <form id="feedbackForm" novalidate>
+
+    <div class="rating">
+
+    <input type="radio" name="rating" id="star1" value="1">
+    <label for="star1">★</label>
+
+    <input type="radio" name="rating" id="star2" value="2">
+    <label for="star2">★</label>
+
+    <input type="radio" name="rating" id="star3" value="3">
+    <label for="star3">★</label>
+
+    <input type="radio" name="rating" id="star4" value="4">
+    <label for="star4">★</label>
+
+    <input type="radio" name="rating" id="star5" value="5">
+    <label for="star5">★</label>
+
+</div>
+
+    <span id="ratingError" class="error-3"></span>
+
+    <textarea class="textbox" name="message" id="feedbackMessage"
+              placeholder="Your Message..."
+              maxlength="500"></textarea>
+
+    <span id="messageError" class="error-3"></span>
+
+    <div class="bottom">
+
+        <div class="user">
+            <div class="avatar">👤</div>
+            <span>Your Name</span>
+        </div>
+
+        <button class="mybutton" type="submit">Submit</button>
+        <button class="mybutton" type="reset">Reset</button>
+
+    </div>
+
+</form>
+
+    </div>
+    <script src="project.js"></script>
+
+</body>
+</html>

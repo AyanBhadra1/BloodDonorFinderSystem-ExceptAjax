@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet"  href="project.css">
+   
+</head>
+<body class="page">
+
+    <div class="topnav">
+        <span class="brand">Blood Donor Finder</span>
+
+        <div class="links">
+            <a href="Home.html">Home</a>
+            <a href="signup.html">Sign up</a>
+            <a href="login.html">Login</a>
+        </div>
+    </div>
+
+    <div id="login">
+        <h1 class="title">Login</h1>
+        <p>Welcome back! Please login to your account.</p>
+
+
+        <form id="login" novalidate>
+           
+            <label class="labeltext" for="email">Email</label>
+            <input class="inputbox" type="email" id="email" name="email" placeholder="Enter your email" required>
+            <br>
+            <span id="err1" class="error"></span>
+             <br>
+            <label class="labeltext" for="password">Password</label>
+            <input class="inputbox" type="password" id="password" name="password" placeholder="Enter your password" required>
+            <br>
+
+            <span id="err2" class="error"></span>
+            <br>
+            <input type="submit" value="Login" class="btn inputbox">
+        
+        </form>
+
+        <p class="signup">Don't have an account? 
+            <a href="signup.html">Sign Up</a>
+        </p>
+    </div>
+
+     <script src="project.js" defer></script>
+    
+
+</body>
+</html>

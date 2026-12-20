@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard</title>
+
+    <link rel="stylesheet" href="project.css">
+</head>
+
+<body class="page">
+
+    <div class="topnav">
+
+        <span class="brand-2">Blood Donor Finder</span>
+
+        <div class="links-2">
+            <a href="home.html">Home</a>
+            <a href="eligibility.html">Eligibility</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="login.html">Login</a>
+           
+        </div>
+
+    </div>
+
+    <h1 class="dash-title">Donor Dashboard</h1>
+
+    <div class="dash-container">
+
+        <div class="left-col">
+
+        <div class="profile">
+
+            <h2>My Profile</h2>
+
+            <p><b>Name:</b> Your Name</p>
+            <p><b>Blood Group:</b> O+</p>
+            <p><b>Email:</b> yourname@email.com</p>
+            <p><b>Phone:</b> 01712345678</p>
+            <p><b>Current Status:</b> <span id="currentStatus">Not set</span></p>
+
+        </div>
+
+        <a href="feedback.html" class="box dash-box">
+            <h2>Feedback</h2>
+            <p>give your feedback</p>
+        </a>
+
+        </div>
+
+        <div class="status-box">
+
+            <h2>Availability Status</h2>
+
+            <form id="statusForm" novalidate>
+
+                <input type="hidden" id="statusId" value="">
+
+                <label class="dash-label" for="status">Status:</label>
+                <select class="dash-input" id="status">
+                    <option value="">-- Select Status --</option>
+                    <option value="Available">Available</option>
+                    <option value="Not Available">Not Available</option>
+                    <option value="Available Later">Available Later</option>
+                </select>
+                <span id="statusError" class="error-2"></span>
+
+                <label class="dash-label" for="statusDate">Date:</label>
+                <input class="dash-input" type="date" id="statusDate">
+                <span id="dateError" class="error-2"></span>
+
+                <label class="dash-label" for="statusNote">Location</label>
+                <input class="dash-input" type="text" id="statusNote" maxlength="60" placeholder="Location">
+                <span id="noteError" class="error-2"></span>
+
+                <button class="dash-btn" type="submit" id="saveBtn">Add Status</button>
+                <button class="dash-btn" type="reset" id="cancelBtn">Cancel</button>
+
+            </form>
+
+            <table class="dash-table">
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Note</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="statusList">
+                </tbody>
+            </table>
+
+            <p id="emptyMessage" class="empty">No status added yet.</p>
+
+        </div>
+
+    </div>
+
+    <script src="project.js"></script>
+
+</body>
+</html>

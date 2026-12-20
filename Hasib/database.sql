@@ -1,0 +1,31 @@
+CREATE DATABASE IF NOT EXISTS blood_donor_finder;
+USE blood_donor_finder;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    fullname VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    phone VARCHAR(15) NOT NULL,
+    message VARCHAR(500) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS feedbacks (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    rating INT NOT NULL,
+    message VARCHAR(500) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS donor_status (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_email VARCHAR(100) NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    status_date DATE NOT NULL,
+    note VARCHAR(60) NOT NULL
+);

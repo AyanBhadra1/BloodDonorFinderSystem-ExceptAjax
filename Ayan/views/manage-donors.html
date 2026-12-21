@@ -60,13 +60,13 @@
 
 <div class="card" id="editBox" hidden>
 <h3 id="editTitle">Edit Donor</h3>
-<form id="editForm" novalidate>
-<input type="hidden" id="editId">
+<form id="editForm" action="../controllers/SaveDonorController.php" method="post" novalidate>
+<input type="hidden" id="editId" name="editId">
 <label for="editName">Full name</label>
-<input type="text" id="editName">
+<input type="text" id="editName" name="editName">
 <span class="error" id="editNameError"></span>
 <label for="editBlood">Blood group</label>
-<select id="editBlood">
+<select id="editBlood" name="editBlood">
 <option value="">Select blood group</option>
 <option>A+</option>
 <option>A-</option>
@@ -79,7 +79,7 @@
 </select>
 <span class="error" id="editBloodError"></span>
 <label for="editDistrict">District</label>
-<select id="editDistrict">
+<select id="editDistrict" name="editDistrict">
 <option value="">Select district</option>
 <option>Dhaka</option>
 <option>Chattogram</option>
@@ -90,10 +90,10 @@
 </select>
 <span class="error" id="editDistrictError"></span>
 <label for="editPhone">Contact number</label>
-<input type="text" id="editPhone">
+<input type="text" id="editPhone" name="editPhone">
 <span class="error" id="editPhoneError"></span>
 <label for="editLastDonation">Last donation date</label>
-<input type="date" id="editLastDonation">
+<input type="date" id="editLastDonation" name="editLastDonation">
 <span class="error" id="editLastDonationError"></span>
 <p>
 <button class="btn" type="submit" id="saveEditBtn">Save Changes</button>
@@ -211,43 +211,22 @@ function removeDonor(id) {
 }
 
 document.getElementById("editForm").addEventListener("submit", function (event) {
-  event.preventDefault();
   var ok = true;
   if (!validNotEmpty("editName", "Donor name is needed.")) { ok = false; }
   if (!validSelect("editBlood", "Choose a blood group.")) { ok = false; }
   if (!validSelect("editDistrict", "Choose a district.")) { ok = false; }
   if (!validPhone("editPhone")) { ok = false; }
   if (!validNotEmpty("editLastDonation", "Choose the last donation date.")) { ok = false; }
-  if (!ok) { return; }
-
-  var id = Number(document.getElementById("editId").value);
-  if (document.getElementById("editId").value === "") {
-    donors.push({
-      id: nextId(donors),
-      name: document.getElementById("editName").value.trim(),
-      blood: document.getElementById("editBlood").value,
-      district: document.getElementById("editDistrict").value,
-      phone: document.getElementById("editPhone").value.trim(),
-      lastDonation: document.getElementById("editLastDonation").value,
-      verified: true,
-      blocked: false
-    });
-    document.getElementById("editOk").textContent = "Donor added.";
-    document.getElementById("editForm").reset();
-  } else {
-    for (var i = 0; i < donors.length; i++) {
-      if (donors[i].id === id) {
-        donors[i].name = document.getElementById("editName").value.trim();
-        donors[i].blood = document.getElementById("editBlood").value;
-        donors[i].district = document.getElementById("editDistrict").value;
-        donors[i].phone = document.getElementById("editPhone").value.trim();
-        donors[i].lastDonation = document.getElementById("editLastDonation").value;
-      }
-    }
-    document.getElementById("editOk").textContent = "Donor updated.";
-  }
-  showDonors();
+  if (!ok) { event.preventDefault(); return; }
 });
+
+var donorMsg = getParam("msg");
+if (donorMsg === "donor-saved") {
+  document.getElementById("editOk").textContent = "Donor saved.";
+}
+if (donorMsg === "donor-error" || donorMsg === "form-error") {
+  document.getElementById("editOk").textContent = "Please fill up all the fields properly.";
+}
 
 document.getElementById("searchName").addEventListener("input", showDonors);
 document.getElementById("districtFilter").addEventListener("change", showDonors);

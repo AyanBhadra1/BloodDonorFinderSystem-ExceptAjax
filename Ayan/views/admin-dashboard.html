@@ -31,15 +31,15 @@
 <div class="row">
 <div class="card stat-card">
 <h3>Total Donors</h3>
-<p><strong>8</strong></p>
+<p><strong>0</strong></p>
 </div>
 <div class="card stat-card">
 <h3>Active Requests</h3>
-<p><strong>4</strong></p>
+<p><strong>0</strong></p>
 </div>
 <div class="card stat-card">
 <h3>Fulfilled</h3>
-<p><strong>1</strong></p>
+<p><strong>0</strong></p>
 </div>
 </div>
 
@@ -48,18 +48,18 @@
 <div class="card chart-card">
 <h3>Donations by month</h3>
 <div id="monthChart">
-<div class="chart-row"><span class="chart-label">2026-07</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">1</span></div>
-<div class="chart-row"><span class="chart-label">2026-06</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">1</span></div>
+<div class="chart-row"><span class="chart-label">2026-07</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">0</span></div>
+<div class="chart-row"><span class="chart-label">2026-06</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">0</span></div>
 </div>
 </div>
 <div class="card chart-card">
 <h3>Requests by District</h3>
 <div id="districtChart">
-<div class="chart-row"><span class="chart-label">Dhaka</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">1</span></div>
-<div class="chart-row"><span class="chart-label">Chattogram</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">1</span></div>
-<div class="chart-row"><span class="chart-label">Sylhet</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">1</span></div>
-<div class="chart-row"><span class="chart-label">Khulna</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">1</span></div>
-<div class="chart-row"><span class="chart-label">Rajshahi</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">1</span></div>
+<div class="chart-row"><span class="chart-label">Dhaka</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">0</span></div>
+<div class="chart-row"><span class="chart-label">Chattogram</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">0</span></div>
+<div class="chart-row"><span class="chart-label">Sylhet</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">0</span></div>
+<div class="chart-row"><span class="chart-label">Khulna</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">0</span></div>
+<div class="chart-row"><span class="chart-label">Rajshahi</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">0</span></div>
 </div>
 </div>
 </div>
@@ -74,12 +74,12 @@
 
 <div class="card">
 <h3>Add Partner Hospital</h3>
-<form id="hospitalForm" novalidate>
+<form id="hospitalForm" action="../controllers/AddHospitalController.php" method="post" novalidate>
 <label for="hospitalName">Hospital name</label>
-<input type="text" id="hospitalName" placeholder="Hospital name">
+<input type="text" id="hospitalName" name="hospitalName" placeholder="Hospital name">
 <span class="error" id="hospitalNameError"></span>
 <label for="hospitalDistrict">District</label>
-<select id="hospitalDistrict">
+<select id="hospitalDistrict" name="hospitalDistrict">
 <option value="">Select district</option>
 <option>Dhaka</option>
 <option>Chattogram</option>
@@ -90,7 +90,7 @@
 </select>
 <span class="error" id="hospitalDistrictError"></span>
 <label for="hospitalPhone">Contact number</label>
-<input type="text" id="hospitalPhone" placeholder="01XXXXXXXXX">
+<input type="text" id="hospitalPhone" name="hospitalPhone" placeholder="01XXXXXXXXX">
 <span class="error" id="hospitalPhoneError"></span>
 <p><button class="btn" type="submit">Add Hospital</button></p>
 <p class="ok" id="hospitalOk"></p>
@@ -100,12 +100,12 @@
 
 <div class="card">
 <h3>Post Announcement</h3>
-<form id="announcementForm" novalidate>
+<form id="announcementForm" action="../controllers/AddAnnouncementController.php" method="post" novalidate>
 <label for="announcementTitle">Title</label>
-<input type="text" id="announcementTitle" placeholder="Announcement title">
+<input type="text" id="announcementTitle" name="announcementTitle" placeholder="Announcement title">
 <span class="error" id="announcementTitleError"></span>
 <label for="announcementText">Message</label>
-<textarea id="announcementText" placeholder="Announcement message"></textarea>
+<textarea id="announcementText" name="announcementText" placeholder="Announcement message"></textarea>
 <span class="error" id="announcementTextError"></span>
 <p><button class="btn" type="submit">Post Announcement</button></p>
 <p class="ok" id="announcementOk"></p>
@@ -115,12 +115,12 @@
 
 <div class="card">
 <h3>Add Blood Camp / Event</h3>
-<form id="campForm" novalidate>
+<form id="campForm" action="php/AddCampController.php" method="post" novalidate>
 <label for="campName">Camp name</label>
-<input type="text" id="campName" placeholder="Camp name">
+<input type="text" id="campName" name="campName" placeholder="Camp name">
 <span class="error" id="campNameError"></span>
 <label for="campDistrict">District</label>
-<select id="campDistrict">
+<select id="campDistrict" name="campDistrict">
 <option value="">Select district</option>
 <option>Dhaka</option>
 <option>Chattogram</option>
@@ -131,7 +131,7 @@
 </select>
 <span class="error" id="campDistrictError"></span>
 <label for="campDate">Date</label>
-<input type="date" id="campDate">
+<input type="date" id="campDate" name="campDate">
 <span class="error" id="campDateError"></span>
 <p><button class="btn" type="submit">Add Camp</button></p>
 <p class="ok" id="campOk"></p>
@@ -205,56 +205,50 @@ function removeCamp(id) {
 }
 
 document.getElementById("hospitalForm").addEventListener("submit", function (event) {
-  event.preventDefault();
   var ok = true;
   if (!validNotEmpty("hospitalName", "Hospital name is needed.")) { ok = false; }
   if (!validSelect("hospitalDistrict", "Choose a district.")) { ok = false; }
   if (!validPhone("hospitalPhone")) { ok = false; }
-  if (!ok) { return; }
-  hospitals.push({
-    id: nextId(hospitals),
-    name: document.getElementById("hospitalName").value.trim(),
-    district: document.getElementById("hospitalDistrict").value,
-    phone: document.getElementById("hospitalPhone").value.trim()
-  });
-  document.getElementById("hospitalOk").textContent = "Hospital added.";
-  document.getElementById("hospitalForm").reset();
-  showLists();
+  if (!ok) { event.preventDefault(); return; }
 });
 
 document.getElementById("announcementForm").addEventListener("submit", function (event) {
-  event.preventDefault();
   var ok = true;
   if (!validNotEmpty("announcementTitle", "A title is needed.")) { ok = false; }
   if (!validNotEmpty("announcementText", "Write the announcement message.")) { ok = false; }
-  if (!ok) { return; }
-  announcements.push({
-    id: nextId(announcements),
-    title: document.getElementById("announcementTitle").value.trim(),
-    text: document.getElementById("announcementText").value.trim()
-  });
-  document.getElementById("announcementOk").textContent = "Announcement posted.";
-  document.getElementById("announcementForm").reset();
-  showAnnouncements();
+  if (!ok) { event.preventDefault(); return; }
 });
 
 document.getElementById("campForm").addEventListener("submit", function (event) {
-  event.preventDefault();
   var ok = true;
   if (!validNotEmpty("campName", "Camp name is needed.")) { ok = false; }
   if (!validSelect("campDistrict", "Choose a district.")) { ok = false; }
   if (!validNotEmpty("campDate", "Choose the camp date.")) { ok = false; }
-  if (!ok) { return; }
-  camps.push({
-    id: nextId(camps),
-    name: document.getElementById("campName").value.trim(),
-    district: document.getElementById("campDistrict").value,
-    date: document.getElementById("campDate").value
-  });
-  document.getElementById("campOk").textContent = "Blood camp added.";
-  document.getElementById("campForm").reset();
-  showCamps();
+  if (!ok) { event.preventDefault(); return; }
 });
+
+var adminMsg = getParam("msg");
+if (adminMsg === "hospital-saved") {
+  document.getElementById("hospitalOk").textContent = "Hospital added.";
+}
+if (adminMsg === "announcement-saved") {
+  document.getElementById("announcementOk").textContent = "Announcement posted.";
+}
+if (adminMsg === "camp-saved") {
+  document.getElementById("campOk").textContent = "Blood camp added.";
+}
+if (adminMsg === "hospital-error") {
+  document.getElementById("hospitalOk").textContent = "Please fill up all the fields properly.";
+}
+if (adminMsg === "announcement-error") {
+  document.getElementById("announcementOk").textContent = "Please fill up all the fields properly.";
+}
+if (adminMsg === "camp-error") {
+  document.getElementById("campOk").textContent = "Please fill up all the fields properly.";
+}
+if (adminMsg === "form-error") {
+  document.getElementById("hospitalOk").textContent = "Something went wrong.";
+}
 
 showLists();
 showAnnouncements();

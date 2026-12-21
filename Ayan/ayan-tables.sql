@@ -1,0 +1,51 @@
+CREATE DATABASE IF NOT EXISTS blood_donor_finder;
+USE blood_donor_finder;
+
+CREATE TABLE IF NOT EXISTS donors (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    blood VARCHAR(3) NOT NULL,
+    district VARCHAR(50) NOT NULL,
+    phone VARCHAR(11) NOT NULL,
+    last_donation DATE NOT NULL,
+    verified TINYINT(1) NOT NULL DEFAULT 1,
+    blocked TINYINT(1) NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS requests (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    patient VARCHAR(100) NOT NULL,
+    blood VARCHAR(3) NOT NULL,
+    hospital VARCHAR(150) NOT NULL,
+    district VARCHAR(50) NOT NULL,
+    date_needed DATE NOT NULL,
+    units INT NOT NULL,
+    contact VARCHAR(11) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'Pending'
+);
+
+CREATE TABLE IF NOT EXISTS subscribers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(150) NOT NULL,
+    blood VARCHAR(3) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS hospitals (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    district VARCHAR(50) NOT NULL,
+    phone VARCHAR(11) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS announcements (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    message TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS camps (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    district VARCHAR(50) NOT NULL,
+    camp_date DATE NOT NULL
+);

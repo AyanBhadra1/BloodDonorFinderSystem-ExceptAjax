@@ -84,12 +84,12 @@
 
 <div class="card">
 <h3>Subscribe to Blood Alerts</h3>
-<form id="alertForm" novalidate>
+<form id="alertForm" action="../controllers/SubscribeController.php" method="post" novalidate>
 <label for="alertEmail">Email</label>
-<input type="text" id="alertEmail" placeholder="you@example.com">
+<input type="text" id="alertEmail" name="alertEmail" placeholder="you@example.com">
 <span class="error" id="alertEmailError"></span>
 <label for="alertBlood">Blood group you want alerts for</label>
-<select id="alertBlood">
+<select id="alertBlood" name="alertBlood">
 <option value="">Select blood group</option>
 <option>A+</option>
 <option>A-</option>
@@ -127,18 +127,18 @@ document.getElementById("urgentText").textContent =
   pending + " blood request(s) waiting for a donor right now.";
 
 document.getElementById("alertForm").addEventListener("submit", function (event) {
-  event.preventDefault();
   var emailOk = validEmail("alertEmail");
   var bloodOk = validSelect("alertBlood", "Choose a blood group.");
-  if (!emailOk || !bloodOk) { return; }
-  subscribers.push({
-    id: nextId(subscribers),
-    email: document.getElementById("alertEmail").value.trim(),
-    blood: document.getElementById("alertBlood").value
-  });
-  document.getElementById("alertOk").textContent = "Subscribed. You will get alerts for this blood group.";
-  document.getElementById("alertForm").reset();
+  if (!emailOk || !bloodOk) { event.preventDefault(); return; }
 });
+
+var alertMsg = getParam("msg");
+if (alertMsg === "alert-saved") {
+  document.getElementById("alertOk").textContent = "Subscribed. You will get alerts for this blood group.";
+}
+if (alertMsg === "alert-error" || alertMsg === "form-error") {
+  document.getElementById("alertOk").textContent = "Please fill up all the fields properly.";
+}
 
 function showHomeAnnouncements() {
   var box = document.getElementById("homeAnnouncements");

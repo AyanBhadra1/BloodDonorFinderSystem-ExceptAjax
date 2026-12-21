@@ -28,16 +28,16 @@
 <div class="card narrow">
 <h2>New Request</h2>
 <p>Fill in the details to request blood.</p>
-<form id="requestForm" novalidate>
+<form id="requestForm" action="../controllers/SubmitRequestController.php" method="post" novalidate>
 <div class="form-row">
 <div class="form-col">
 <label for="patient">Patient Name</label>
-<input type="text" id="patient" placeholder="Patient name">
+<input type="text" id="patient" name="patient" placeholder="Patient name">
 <span class="error" id="patientError"></span>
 </div>
 <div class="form-col">
 <label for="blood">Blood Group</label>
-<select id="blood">
+<select id="blood" name="blood">
 <option value="">Select blood group</option>
 <option>A+</option>
 <option>A-</option>
@@ -55,12 +55,12 @@
 <div class="form-row">
 <div class="form-col">
 <label for="hospital">Hospital Name</label>
-<input type="text" id="hospital" placeholder="Hospital name">
+<input type="text" id="hospital" name="hospital" placeholder="Hospital name">
 <span class="error" id="hospitalError"></span>
 </div>
 <div class="form-col">
 <label for="district">District</label>
-<select id="district">
+<select id="district" name="district">
 <option value="">Select district</option>
 <option>Dhaka</option>
 <option>Chattogram</option>
@@ -76,18 +76,18 @@
 <div class="form-row">
 <div class="form-col">
 <label for="dateNeeded">Date Needed</label>
-<input type="date" id="dateNeeded">
+<input type="date" id="dateNeeded" name="dateNeeded">
 <span class="error" id="dateNeededError"></span>
 </div>
 <div class="form-col">
 <label for="units">Units Needed</label>
-<input type="number" id="units" min="1" max="10" placeholder="e.g. 2">
+<input type="number" id="units" name="units" min="1" max="10" placeholder="e.g. 2">
 <span class="error" id="unitsError"></span>
 </div>
 </div>
 
 <label for="contact">Your Contact Number</label>
-<input type="text" id="contact" placeholder="01XXXXXXXXX">
+<input type="text" id="contact" name="contact" placeholder="01XXXXXXXXX">
 <span class="error" id="contactError"></span>
 
 <p><button class="btn btn-block" type="submit">Submit Request</button></p>
@@ -107,8 +107,6 @@
 <script>
 
 document.getElementById("requestForm").addEventListener("submit", function (event) {
-  event.preventDefault();
-
   var ok = true;
   if (!validNotEmpty("patient", "Patient name is needed.")) { ok = false; }
   if (!validSelect("blood", "Choose a blood group.")) { ok = false; }
@@ -117,22 +115,16 @@ document.getElementById("requestForm").addEventListener("submit", function (even
   if (!validNotEmpty("dateNeeded", "Choose the date blood is needed.")) { ok = false; }
   if (!validNotEmpty("units", "How many units are needed?")) { ok = false; }
   if (!validPhone("contact")) { ok = false; }
-  if (!ok) { return; }
-
-  requests.push({
-    id: nextId(requests),
-    patient: document.getElementById("patient").value.trim(),
-    blood: document.getElementById("blood").value,
-    hospital: document.getElementById("hospital").value.trim(),
-    district: document.getElementById("district").value,
-    dateNeeded: document.getElementById("dateNeeded").value,
-    units: document.getElementById("units").value,
-    contact: document.getElementById("contact").value.trim(),
-    status: "Pending"
-  });
-  document.getElementById("requestOk").textContent = "Request submitted. Thank you.";
-  document.getElementById("requestForm").reset();
+  if (!ok) { event.preventDefault(); return; }
 });
+
+var requestMsg = getParam("msg");
+if (requestMsg === "request-saved") {
+  document.getElementById("requestOk").textContent = "Request submitted. Thank you.";
+}
+if (requestMsg === "request-error" || requestMsg === "form-error") {
+  document.getElementById("requestOk").textContent = "Please fill up all the fields properly.";
+}
 </script>
 <footer><p>Created by Aniruddha Bhadra Ayan</p></footer>
 </body>

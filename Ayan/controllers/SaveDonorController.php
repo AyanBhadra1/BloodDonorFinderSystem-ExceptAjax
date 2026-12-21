@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 		if (empty($lastDonation)) {
 			$_SESSION['editLastDonationErrMsg'] = "Please fill up the last donation date properly";
 		}
-		header("Location: ../views/manage-donors.html?msg=donor-error");
+		header("Location: ManageDonorsIndexController.php?msg=donor-error");
 		exit();
 	}
 	else {
@@ -45,13 +45,13 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 			updateDonor($id, $name, $blood, $district, $phone, $lastDonation);
 			$_SESSION['donorOkMsg'] = "Donor updated.";
 		}
-		header("Location: ../views/manage-donors.html?msg=donor-saved");
+		header("Location: ManageDonorsIndexController.php?msg=donor-saved");
 		exit();
 	}
 }
 else {
 	$_SESSION['globalErrMsg'] = "Something went wrong";
-	header("Location: ../views/manage-donors.html?msg=form-error");
+	header("Location: ManageDonorsIndexController.php?msg=form-error");
 	exit();
 }
 ?>

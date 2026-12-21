@@ -11,4 +11,13 @@ function saveSubscriber($email, $blood) {
 	mysqli_close($conn);
 }
 
+function getAllSubscribers() {
+	$conn = getConnection();
+	$sql = "SELECT * FROM subscribers";
+	$result = mysqli_query($conn, $sql);
+	$subscribers = mysqli_fetch_all($result, MYSQLI_ASSOC);
+	mysqli_close($conn);
+	return $subscribers;
+}
+
 ?>

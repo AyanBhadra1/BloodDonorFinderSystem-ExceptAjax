@@ -16,20 +16,20 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 		if (empty($message)) {
 			$_SESSION['announcementTextErrMsg'] = "Please fill up the announcement message properly";
 		}
-		header("Location: ../views/admin-dashboard.html?msg=announcement-error");
+		header("Location: AdminDashboardIndexController.php?msg=announcement-error");
 		exit();
 	}
 	else {
 		require_once __DIR__ . "/../models/Announcement.php";
 		saveAnnouncement($title, $message);
 		$_SESSION['announcementOkMsg'] = "Announcement posted.";
-		header("Location: ../views/admin-dashboard.html?msg=announcement-saved");
+		header("Location: AdminDashboardIndexController.php?msg=announcement-saved");
 		exit();
 	}
 }
 else {
 	$_SESSION['globalErrMsg'] = "Something went wrong";
-	header("Location: ../views/admin-dashboard.html?msg=form-error");
+	header("Location: AdminDashboardIndexController.php?msg=form-error");
 	exit();
 }
 ?>

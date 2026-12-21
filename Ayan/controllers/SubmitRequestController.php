@@ -41,20 +41,20 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 		if (empty($contact)) {
 			$_SESSION['contactErrMsg'] = "Please fill up the contact number properly";
 		}
-		header("Location: ../views/blood-request.html?msg=request-error");
+		header("Location: BloodRequestIndexController.php?msg=request-error");
 		exit();
 	}
 	else {
 		require_once __DIR__ . "/../models/Request.php";
 		saveRequest($patient, $blood, $hospital, $district, $dateNeeded, $units, $contact);
 		$_SESSION['requestOkMsg'] = "Request submitted. Thank you.";
-		header("Location: ../views/blood-request.html?msg=request-saved");
+		header("Location: BloodRequestIndexController.php?msg=request-saved");
 		exit();
 	}
 }
 else {
 	$_SESSION['globalErrMsg'] = "Something went wrong";
-	header("Location: ../views/blood-request.html?msg=form-error");
+	header("Location: BloodRequestIndexController.php?msg=form-error");
 	exit();
 }
 ?>

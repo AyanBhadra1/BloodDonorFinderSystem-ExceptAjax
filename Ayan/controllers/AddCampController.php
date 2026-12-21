@@ -21,20 +21,20 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 		if (empty($date)) {
 			$_SESSION['campDateErrMsg'] = "Please fill up the camp date properly";
 		}
-		header("Location: ../views/admin-dashboard.html?msg=camp-error");
+		header("Location: AdminDashboardIndexController.php?msg=camp-error");
 		exit();
 	}
 	else {
 		require_once __DIR__ . "/../models/Camp.php";
 		saveCamp($name, $district, $date);
 		$_SESSION['campOkMsg'] = "Blood camp added.";
-		header("Location: ../views/admin-dashboard.html?msg=camp-saved");
+		header("Location: AdminDashboardIndexController.php?msg=camp-saved");
 		exit();
 	}
 }
 else {
 	$_SESSION['globalErrMsg'] = "Something went wrong";
-	header("Location: ../views/admin-dashboard.html?msg=form-error");
+	header("Location: AdminDashboardIndexController.php?msg=form-error");
 	exit();
 }
 ?>

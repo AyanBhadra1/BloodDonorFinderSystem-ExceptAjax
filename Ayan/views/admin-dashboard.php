@@ -1,3 +1,10 @@
+<?php
+session_start();
+if (!isset($_SESSION["donors"]) || !isset($_SESSION["requests"]) || !isset($_SESSION["hospitals"]) || !isset($_SESSION["announcements"]) || !isset($_SESSION["camps"])) {
+	header("Location: ../controllers/AdminDashboardIndexController.php");
+	exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,17 +17,17 @@
 <div class="topnav">
 <span class="brand">Blood Donor Finder</span>
 <div class="links">
-<a href="home.html">Home</a>
-<a href="donors.html">Find Donor</a>
-<a href="blood-request.html">New Request</a>
-<a href="respond-requests.html">Respond Requests</a>
-<a href="user-requests.html">User Requests</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-<a href="dashboard.html">Dashboard</a>
-<a href="admin-dashboard.html">Admin</a>
-<a href="login.html" id="loginLink">Login</a>
-<a href="login.html" id="logoutLink">Logout</a>
+<a href="home.php">Home</a>
+<a href="donors.php">Find Donor</a>
+<a href="blood-request.php">New Request</a>
+<a href="respond-requests.php">Respond Requests</a>
+<a href="user-requests.php">User Requests</a>
+<a href="about.php">About</a>
+<a href="contact.php">Contact</a>
+<a href="dashboard.php">Dashboard</a>
+<a href="admin-dashboard.php">Admin</a>
+<a href="login.php" id="loginLink">Login</a>
+<a href="login.php" id="logoutLink">Logout</a>
 </div>
 </div>
 
@@ -31,15 +38,15 @@
 <div class="row">
 <div class="card stat-card">
 <h3>Total Donors</h3>
-<p><strong>0</strong></p>
+<p><strong><?php echo count($_SESSION["donors"]); ?></strong></p>
 </div>
 <div class="card stat-card">
 <h3>Active Requests</h3>
-<p><strong>0</strong></p>
+<p><strong><?php $active = 0; foreach ($_SESSION["requests"] as $request) { if ($request["status"] === "Pending") { $active++; } } echo $active; ?></strong></p>
 </div>
 <div class="card stat-card">
 <h3>Fulfilled</h3>
-<p><strong>0</strong></p>
+<p><strong><?php $fulfilled = 0; foreach ($_SESSION["requests"] as $request) { if ($request["status"] === "Fulfilled") { $fulfilled++; } } echo $fulfilled; ?></strong></p>
 </div>
 </div>
 
@@ -47,28 +54,19 @@
 <div class="row">
 <div class="card chart-card">
 <h3>Donations by month</h3>
-<div id="monthChart">
-<div class="chart-row"><span class="chart-label">2026-07</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">0</span></div>
-<div class="chart-row"><span class="chart-label">2026-06</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">0</span></div>
-</div>
+<div id="monthChart"><?php $months = ["2026-07", "2026-06"]; foreach ($months as $month) { $count = 0; foreach ($_SESSION["donors"] as $donor) { if (substr($donor["last_donation"], 0, 7) === $month) { $count++; } } echo '<div class="chart-row"><span class="chart-label">' . $month . '</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">' . $count . '</span></div>'; } ?></div>
 </div>
 <div class="card chart-card">
 <h3>Requests by District</h3>
-<div id="districtChart">
-<div class="chart-row"><span class="chart-label">Dhaka</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">0</span></div>
-<div class="chart-row"><span class="chart-label">Chattogram</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">0</span></div>
-<div class="chart-row"><span class="chart-label">Sylhet</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">0</span></div>
-<div class="chart-row"><span class="chart-label">Khulna</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">0</span></div>
-<div class="chart-row"><span class="chart-label">Rajshahi</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">0</span></div>
-</div>
+<div id="districtChart"><?php $districts = ["Dhaka", "Chattogram", "Sylhet", "Khulna", "Rajshahi"]; foreach ($districts as $district) { $count = 0; foreach ($_SESSION["requests"] as $request) { if ($request["district"] === $district) { $count++; } } echo '<div class="chart-row"><span class="chart-label">' . $district . '</span> <span class="chart-bar" style="width: 80px;"></span> <span class="chart-count">' . $count . '</span></div>'; } ?></div>
 </div>
 </div>
 
 <div class="card">
 <h3>Manage</h3>
 <p>
-<a class="btn" href="manage-donors.html">Manage Donors</a>
-<a class="btn" href="manage-requests.html">Manage Requests</a>
+<a class="btn" href="manage-donors.php">Manage Donors</a>
+<a class="btn" href="manage-requests.php">Manage Requests</a>
 </p>
 </div>
 
@@ -77,7 +75,7 @@
 <form id="hospitalForm" action="../controllers/AddHospitalController.php" method="post" novalidate>
 <label for="hospitalName">Hospital name</label>
 <input type="text" id="hospitalName" name="hospitalName" placeholder="Hospital name">
-<span class="error" id="hospitalNameError"></span>
+<span class="error" id="hospitalNameError"><?php echo isset($_SESSION['hospitalNameErrMsg']) ? $_SESSION['hospitalNameErrMsg'] : ""; $_SESSION['hospitalNameErrMsg'] = ""; ?></span>
 <label for="hospitalDistrict">District</label>
 <select id="hospitalDistrict" name="hospitalDistrict">
 <option value="">Select district</option>
@@ -88,14 +86,14 @@
 <option>Rajshahi</option>
 <option>Barishal</option>
 </select>
-<span class="error" id="hospitalDistrictError"></span>
+<span class="error" id="hospitalDistrictError"><?php echo isset($_SESSION['hospitalDistrictErrMsg']) ? $_SESSION['hospitalDistrictErrMsg'] : ""; $_SESSION['hospitalDistrictErrMsg'] = ""; ?></span>
 <label for="hospitalPhone">Contact number</label>
 <input type="text" id="hospitalPhone" name="hospitalPhone" placeholder="01XXXXXXXXX">
-<span class="error" id="hospitalPhoneError"></span>
+<span class="error" id="hospitalPhoneError"><?php echo isset($_SESSION['hospitalPhoneErrMsg']) ? $_SESSION['hospitalPhoneErrMsg'] : ""; $_SESSION['hospitalPhoneErrMsg'] = ""; ?></span>
 <p><button class="btn" type="submit">Add Hospital</button></p>
-<p class="ok" id="hospitalOk"></p>
+<p class="ok" id="hospitalOk"><?php echo isset($_SESSION['hospitalOkMsg']) ? $_SESSION['hospitalOkMsg'] : ""; $_SESSION['hospitalOkMsg'] = ""; ?></p>
 </form>
-<p id="hospitalList"></p>
+<p id="hospitalList"><?php echo count($_SESSION["hospitals"]) === 0 ? "No partner hospitals added yet." : count($_SESSION["hospitals"]) . " partner hospital(s) added."; ?></p>
 </div>
 
 <div class="card">
@@ -103,22 +101,22 @@
 <form id="announcementForm" action="../controllers/AddAnnouncementController.php" method="post" novalidate>
 <label for="announcementTitle">Title</label>
 <input type="text" id="announcementTitle" name="announcementTitle" placeholder="Announcement title">
-<span class="error" id="announcementTitleError"></span>
+<span class="error" id="announcementTitleError"><?php echo isset($_SESSION['announcementTitleErrMsg']) ? $_SESSION['announcementTitleErrMsg'] : ""; $_SESSION['announcementTitleErrMsg'] = ""; ?></span>
 <label for="announcementText">Message</label>
 <textarea id="announcementText" name="announcementText" placeholder="Announcement message"></textarea>
-<span class="error" id="announcementTextError"></span>
+<span class="error" id="announcementTextError"><?php echo isset($_SESSION['announcementTextErrMsg']) ? $_SESSION['announcementTextErrMsg'] : ""; $_SESSION['announcementTextErrMsg'] = ""; ?></span>
 <p><button class="btn" type="submit">Post Announcement</button></p>
-<p class="ok" id="announcementOk"></p>
+<p class="ok" id="announcementOk"><?php echo isset($_SESSION['announcementOkMsg']) ? $_SESSION['announcementOkMsg'] : ""; $_SESSION['announcementOkMsg'] = ""; ?></p>
 </form>
-<div id="announcementList"></div>
+<div id="announcementList"><?php if (empty($_SESSION["announcements"])) { echo "No announcements posted yet."; } foreach ($_SESSION["announcements"] as $announcement) { echo "<div><p><strong>" . htmlspecialchars($announcement["title"]) . "</strong></p><p>" . htmlspecialchars($announcement["message"]) . "</p></div>"; } ?></div>
 </div>
 
 <div class="card">
 <h3>Add Blood Camp / Event</h3>
-<form id="campForm" action="php/AddCampController.php" method="post" novalidate>
+<form id="campForm" action="../controllers/AddCampController.php" method="post" novalidate>
 <label for="campName">Camp name</label>
 <input type="text" id="campName" name="campName" placeholder="Camp name">
-<span class="error" id="campNameError"></span>
+<span class="error" id="campNameError"><?php echo isset($_SESSION['campNameErrMsg']) ? $_SESSION['campNameErrMsg'] : ""; $_SESSION['campNameErrMsg'] = ""; ?></span>
 <label for="campDistrict">District</label>
 <select id="campDistrict" name="campDistrict">
 <option value="">Select district</option>
@@ -129,14 +127,14 @@
 <option>Rajshahi</option>
 <option>Barishal</option>
 </select>
-<span class="error" id="campDistrictError"></span>
+<span class="error" id="campDistrictError"><?php echo isset($_SESSION['campDistrictErrMsg']) ? $_SESSION['campDistrictErrMsg'] : ""; $_SESSION['campDistrictErrMsg'] = ""; ?></span>
 <label for="campDate">Date</label>
 <input type="date" id="campDate" name="campDate">
-<span class="error" id="campDateError"></span>
+<span class="error" id="campDateError"><?php echo isset($_SESSION['campDateErrMsg']) ? $_SESSION['campDateErrMsg'] : ""; $_SESSION['campDateErrMsg'] = ""; ?></span>
 <p><button class="btn" type="submit">Add Camp</button></p>
-<p class="ok" id="campOk"></p>
+<p class="ok" id="campOk"><?php echo isset($_SESSION['campOkMsg']) ? $_SESSION['campOkMsg'] : ""; $_SESSION['campOkMsg'] = ""; ?></p>
 </form>
-<div id="campList"></div>
+<div id="campList"><?php if (empty($_SESSION["camps"])) { echo "No blood camps added yet."; } foreach ($_SESSION["camps"] as $camp) { echo "<div><p><strong>" . htmlspecialchars($camp["name"]) . "</strong></p><p>" . htmlspecialchars($camp["district"]) . " - " . htmlspecialchars($camp["camp_date"]) . "</p></div>"; } ?></div>
 </div>
 </main>
 <div hidden>Built by Aniruddha Bhadra Ayan (23-54862-3) | Group 10 | CSC 3215 Web Technologies, Fall 2026-27</div>
@@ -144,65 +142,6 @@
 <script src="js/appAyan.js"></script>
 <script src="js/validationAyan.js"></script>
 <script>
-
-function showLists() {
-  document.getElementById("hospitalList").textContent =
-    hospitals.length === 0 ? "No partner hospitals added yet." : hospitals.length + " partner hospital(s) added.";
-}
-
-function showAnnouncements() {
-  var box = document.getElementById("announcementList");
-  box.innerHTML = "";
-  if (announcements.length === 0) {
-    box.textContent = "No announcements posted yet.";
-    return;
-  }
-  for (var i = 0; i < announcements.length; i++) {
-    var a = announcements[i];
-    var item = document.createElement("div");
-    item.innerHTML =
-      "<p><strong>" + a.title + "</strong></p>" +
-      "<p>" + a.text + "</p>" +
-      '<p><button class="btn" type="button" onclick="removeAnnouncement(' + a.id + ')">Remove</button></p>';
-    box.appendChild(item);
-  }
-}
-
-function removeAnnouncement(id) {
-  for (var i = 0; i < announcements.length; i++) {
-    if (announcements[i].id === id) {
-      announcements.splice(i, 1);
-    }
-  }
-  showAnnouncements();
-}
-
-function showCamps() {
-  var box = document.getElementById("campList");
-  box.innerHTML = "";
-  if (camps.length === 0) {
-    box.textContent = "No blood camps added yet.";
-    return;
-  }
-  for (var i = 0; i < camps.length; i++) {
-    var c = camps[i];
-    var item = document.createElement("div");
-    item.innerHTML =
-      "<p><strong>" + c.name + "</strong></p>" +
-      "<p>" + c.district + " - " + c.date + "</p>" +
-      '<p><button class="btn" type="button" onclick="removeCamp(' + c.id + ')">Remove</button></p>';
-    box.appendChild(item);
-  }
-}
-
-function removeCamp(id) {
-  for (var i = 0; i < camps.length; i++) {
-    if (camps[i].id === id) {
-      camps.splice(i, 1);
-    }
-  }
-  showCamps();
-}
 
 document.getElementById("hospitalForm").addEventListener("submit", function (event) {
   var ok = true;
@@ -250,9 +189,6 @@ if (adminMsg === "form-error") {
   document.getElementById("hospitalOk").textContent = "Something went wrong.";
 }
 
-showLists();
-showAnnouncements();
-showCamps();
 </script>
 <footer><p>Created by Aniruddha Bhadra Ayan</p></footer>
 </body>

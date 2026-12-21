@@ -11,4 +11,13 @@ function saveRequest($patient, $blood, $hospital, $district, $dateNeeded, $units
 	mysqli_close($conn);
 }
 
+function getAllRequests() {
+	$conn = getConnection();
+	$sql = "SELECT * FROM requests";
+	$result = mysqli_query($conn, $sql);
+	$requests = mysqli_fetch_all($result, MYSQLI_ASSOC);
+	mysqli_close($conn);
+	return $requests;
+}
+
 ?>

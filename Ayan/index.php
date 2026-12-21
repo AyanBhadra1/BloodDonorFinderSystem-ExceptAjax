@@ -1,1 +1,1 @@
-<?php header("Location: views/home.html"); exit(); ?>
+<?php header("Location: controllers/HomeIndexController.php"); exit(); ?>

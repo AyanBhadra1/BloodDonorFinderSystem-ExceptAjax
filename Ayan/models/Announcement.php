@@ -11,4 +11,13 @@ function saveAnnouncement($title, $message) {
 	mysqli_close($conn);
 }
 
+function getAllAnnouncements() {
+	$conn = getConnection();
+	$sql = "SELECT * FROM announcements";
+	$result = mysqli_query($conn, $sql);
+	$announcements = mysqli_fetch_all($result, MYSQLI_ASSOC);
+	mysqli_close($conn);
+	return $announcements;
+}
+
 ?>

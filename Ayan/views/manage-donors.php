@@ -1,3 +1,14 @@
+<?php
+session_start();
+if (!isset($_SESSION["email"])) {
+	header("Location: ../views/home.php");
+	exit();
+}
+if (!isset($_SESSION["donors"])) {
+	header("Location: ../controllers/ManageDonorsIndexController.php");
+	exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,17 +21,17 @@
 <div class="topnav">
 <span class="brand">Blood Donor Finder</span>
 <div class="links">
-<a href="home.html">Home</a>
-<a href="donors.html">Find Donor</a>
-<a href="blood-request.html">New Request</a>
-<a href="respond-requests.html">Respond Requests</a>
-<a href="user-requests.html">User Requests</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-<a href="dashboard.html">Dashboard</a>
-<a href="admin-dashboard.html">Admin</a>
-<a href="login.html" id="loginLink">Login</a>
-<a href="login.html" id="logoutLink">Logout</a>
+<a href="home.php">Home</a>
+<a href="donors.php">Find Donor</a>
+<a href="blood-request.php">New Request</a>
+<a href="respond-requests.php">Respond Requests</a>
+<a href="user-requests.php">User Requests</a>
+<a href="about.php">About</a>
+<a href="contact.php">Contact</a>
+<a href="dashboard.php">Dashboard</a>
+<a href="admin-dashboard.php">Admin</a>
+<a href="login.php" id="loginLink">Login</a>
+<a href="login.php" id="logoutLink">Logout</a>
 </div>
 </div>
 
@@ -55,7 +66,7 @@
 <th>Actions</th>
 </tr>
 </thead>
-<tbody id="donorTable"></tbody>
+<tbody id="donorTable"><?php foreach ($_SESSION["donors"] as $donor) { if ($donor["blocked"]) { $status = "Blocked"; } elseif ($donor["verified"]) { $status = "Verified"; } else { $status = "Pending"; } if ($status === "Verified") { $badgeClass = "badge-active"; } elseif ($status === "Pending") { $badgeClass = "badge-pending"; } else { $badgeClass = ""; } echo '<tr data-name="' . htmlspecialchars(strtolower($donor["name"])) . '" data-district="' . htmlspecialchars($donor["district"]) . '"><td>' . htmlspecialchars($donor["name"]) . '</td><td><span class="blood-badge">' . htmlspecialchars($donor["blood"]) . '</span></td><td>' . htmlspecialchars($donor["district"]) . '</td><td><span class="badge ' . $badgeClass . '">' . $status . '</span></td><td><button class="btn btn-blue" type="button" data-id="' . $donor["id"] . '" data-name="' . htmlspecialchars($donor["name"]) . '" data-blood="' . htmlspecialchars($donor["blood"]) . '" data-district="' . htmlspecialchars($donor["district"]) . '" data-phone="' . htmlspecialchars($donor["phone"]) . '" data-lastdonation="' . htmlspecialchars($donor["last_donation"]) . '" onclick="openEdit(this)">Edit</button></td></tr>'; } ?></tbody>
 </table>
 
 <div class="card" id="editBox" hidden>
@@ -64,7 +75,7 @@
 <input type="hidden" id="editId" name="editId">
 <label for="editName">Full name</label>
 <input type="text" id="editName" name="editName">
-<span class="error" id="editNameError"></span>
+<span class="error" id="editNameError"><?php echo isset($_SESSION['editNameErrMsg']) ? $_SESSION['editNameErrMsg'] : ""; $_SESSION['editNameErrMsg'] = ""; ?></span>
 <label for="editBlood">Blood group</label>
 <select id="editBlood" name="editBlood">
 <option value="">Select blood group</option>
@@ -77,7 +88,7 @@
 <option>AB+</option>
 <option>AB-</option>
 </select>
-<span class="error" id="editBloodError"></span>
+<span class="error" id="editBloodError"><?php echo isset($_SESSION['editBloodErrMsg']) ? $_SESSION['editBloodErrMsg'] : ""; $_SESSION['editBloodErrMsg'] = ""; ?></span>
 <label for="editDistrict">District</label>
 <select id="editDistrict" name="editDistrict">
 <option value="">Select district</option>
@@ -88,18 +99,18 @@
 <option>Rajshahi</option>
 <option>Barishal</option>
 </select>
-<span class="error" id="editDistrictError"></span>
+<span class="error" id="editDistrictError"><?php echo isset($_SESSION['editDistrictErrMsg']) ? $_SESSION['editDistrictErrMsg'] : ""; $_SESSION['editDistrictErrMsg'] = ""; ?></span>
 <label for="editPhone">Contact number</label>
 <input type="text" id="editPhone" name="editPhone">
-<span class="error" id="editPhoneError"></span>
+<span class="error" id="editPhoneError"><?php echo isset($_SESSION['editPhoneErrMsg']) ? $_SESSION['editPhoneErrMsg'] : ""; $_SESSION['editPhoneErrMsg'] = ""; ?></span>
 <label for="editLastDonation">Last donation date</label>
 <input type="date" id="editLastDonation" name="editLastDonation">
-<span class="error" id="editLastDonationError"></span>
+<span class="error" id="editLastDonationError"><?php echo isset($_SESSION['editLastDonationErrMsg']) ? $_SESSION['editLastDonationErrMsg'] : ""; $_SESSION['editLastDonationErrMsg'] = ""; ?></span>
 <p>
 <button class="btn" type="submit" id="saveEditBtn">Save Changes</button>
 <button class="btn btn-grey" type="button" onclick="closeEdit()">Cancel</button>
 </p>
-<p class="ok" id="editOk"></p>
+<p class="ok" id="editOk"><?php echo isset($_SESSION['donorOkMsg']) ? $_SESSION['donorOkMsg'] : ""; $_SESSION['donorOkMsg'] = ""; ?></p>
 </form>
 </div>
 </div>
@@ -110,44 +121,21 @@
 <script src="js/validationAyan.js"></script>
 <script>
 
-function donorStatus(d) {
-  if (d.blocked) { return "Blocked"; }
-  return d.verified ? "Verified" : "Pending";
-}
-
-function statusBadge(status) {
-  if (status === "Verified") { return "badge-active"; }
-  if (status === "Pending") { return "badge-pending"; }
-  return "";
-}
-
 function showDonors() {
   var search = document.getElementById("searchName").value.trim().toLowerCase();
   var district = document.getElementById("districtFilter").value;
   var body = document.getElementById("donorTable");
-  body.innerHTML = "";
+  var rows = body.getElementsByTagName("tr");
   var shown = 0;
-
-  for (var i = 0; i < donors.length; i++) {
-    var d = donors[i];
-    if (search !== "" && d.name.toLowerCase().indexOf(search) === -1) { continue; }
-    if (district !== "" && d.district !== district) { continue; }
+  for (var i = 0; i < rows.length; i++) {
+    var row = rows[i];
+    var name = row.getAttribute("data-name");
+    var rowDistrict = row.getAttribute("data-district");
+    if (search !== "" && name.indexOf(search) === -1) { row.style.display = "none"; continue; }
+    if (district !== "" && rowDistrict !== district) { row.style.display = "none"; continue; }
+    row.style.display = "";
     shown++;
-
-    var status = donorStatus(d);
-    var blockLabel = d.blocked ? "Unblock" : "Block";
-    var row = document.createElement("tr");
-    row.innerHTML =
-      "<td>" + d.name + "</td>" +
-      '<td><span class="blood-badge">' + d.blood + "</span></td>" +
-      "<td>" + d.district + "</td>" +
-      '<td><span class="badge ' + statusBadge(status) + '">' + status + "</span></td>" +
-      '<td><button class="btn btn-blue" type="button" onclick="openEdit(' + d.id + ')">Edit</button> ' +
-      '<button class="btn" type="button" onclick="toggleBlock(' + d.id + ')">' + blockLabel + "</button> " +
-      '<button class="btn" type="button" onclick="removeDonor(' + d.id + ')">Remove</button></td>';
-    body.appendChild(row);
   }
-
   document.getElementById("donorCount").textContent = shown + " donor(s) shown.";
 }
 
@@ -170,17 +158,13 @@ function openAdd() {
   document.getElementById("editBox").scrollIntoView();
 }
 
-function openEdit(id) {
-  for (var i = 0; i < donors.length; i++) {
-    if (donors[i].id === id) {
-      document.getElementById("editId").value = donors[i].id;
-      document.getElementById("editName").value = donors[i].name;
-      document.getElementById("editBlood").value = donors[i].blood;
-      document.getElementById("editDistrict").value = donors[i].district;
-      document.getElementById("editPhone").value = donors[i].phone;
-      document.getElementById("editLastDonation").value = donors[i].lastDonation;
-    }
-  }
+function openEdit(button) {
+  document.getElementById("editId").value = button.getAttribute("data-id");
+  document.getElementById("editName").value = button.getAttribute("data-name");
+  document.getElementById("editBlood").value = button.getAttribute("data-blood");
+  document.getElementById("editDistrict").value = button.getAttribute("data-district");
+  document.getElementById("editPhone").value = button.getAttribute("data-phone");
+  document.getElementById("editLastDonation").value = button.getAttribute("data-lastdonation");
   document.getElementById("editOk").textContent = "";
   document.getElementById("editTitle").textContent = "Edit Donor";
   document.getElementById("saveEditBtn").textContent = "Save Changes";
@@ -190,24 +174,6 @@ function openEdit(id) {
 
 function closeEdit() {
   document.getElementById("editBox").setAttribute("hidden", "");
-}
-
-function toggleBlock(id) {
-  for (var i = 0; i < donors.length; i++) {
-    if (donors[i].id === id) {
-      donors[i].blocked = !donors[i].blocked;
-    }
-  }
-  showDonors();
-}
-
-function removeDonor(id) {
-  for (var i = 0; i < donors.length; i++) {
-    if (donors[i].id === id) {
-      donors.splice(i, 1);
-    }
-  }
-  showDonors();
 }
 
 document.getElementById("editForm").addEventListener("submit", function (event) {

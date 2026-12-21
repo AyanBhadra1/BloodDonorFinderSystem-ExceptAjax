@@ -20,4 +20,13 @@ function updateDonor($id, $name, $blood, $district, $phone, $lastDonation) {
 	mysqli_close($conn);
 }
 
+function getAllDonors() {
+	$conn = getConnection();
+	$sql = "SELECT * FROM donors";
+	$result = mysqli_query($conn, $sql);
+	$donors = mysqli_fetch_all($result, MYSQLI_ASSOC);
+	mysqli_close($conn);
+	return $donors;
+}
+
 ?>

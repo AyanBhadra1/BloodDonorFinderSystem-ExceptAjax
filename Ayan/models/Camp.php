@@ -11,4 +11,13 @@ function saveCamp($name, $district, $campDate) {
 	mysqli_close($conn);
 }
 
+function getAllCamps() {
+	$conn = getConnection();
+	$sql = "SELECT * FROM camps";
+	$result = mysqli_query($conn, $sql);
+	$camps = mysqli_fetch_all($result, MYSQLI_ASSOC);
+	mysqli_close($conn);
+	return $camps;
+}
+
 ?>

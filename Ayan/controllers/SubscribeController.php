@@ -16,20 +16,20 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 		if (empty($blood)) {
 			$_SESSION['alertBloodErrMsg'] = "Please fill up the blood group properly";
 		}
-		header("Location: ../views/home.html?msg=alert-error");
+		header("Location: ../views/home.php?msg=alert-error");
 		exit();
 	}
 	else {
 		require_once __DIR__ . "/../models/Subscriber.php";
 		saveSubscriber($email, $blood);
 		$_SESSION['alertOkMsg'] = "Subscribed. You will get alerts for this blood group.";
-		header("Location: ../views/home.html?msg=alert-saved");
+		header("Location: ../views/home.php?msg=alert-saved");
 		exit();
 	}
 }
 else {
 	$_SESSION['globalErrMsg'] = "Something went wrong";
-	header("Location: ../views/home.html?msg=form-error");
+	header("Location: ../views/home.php?msg=form-error");
 	exit();
 }
 ?>

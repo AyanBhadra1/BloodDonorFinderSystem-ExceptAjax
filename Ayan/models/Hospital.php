@@ -11,4 +11,13 @@ function saveHospital($name, $district, $phone) {
 	mysqli_close($conn);
 }
 
+function getAllHospitals() {
+	$conn = getConnection();
+	$sql = "SELECT * FROM hospitals";
+	$result = mysqli_query($conn, $sql);
+	$hospitals = mysqli_fetch_all($result, MYSQLI_ASSOC);
+	mysqli_close($conn);
+	return $hospitals;
+}
+
 ?>

@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,17 +13,17 @@
 <div class="topnav">
 <span class="brand">Blood Donor Finder</span>
 <div class="links">
-<a href="home.html">Home</a>
-<a href="donors.html">Find Donor</a>
-<a href="blood-request.html">New Request</a>
-<a href="respond-requests.html">Respond Requests</a>
-<a href="user-requests.html">User Requests</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-<a href="dashboard.html">Dashboard</a>
-<a href="admin-dashboard.html">Admin</a>
-<a href="login.html" id="loginLink">Login</a>
-<a href="login.html" id="logoutLink">Logout</a>
+<a href="home.php">Home</a>
+<a href="donors.php">Find Donor</a>
+<a href="blood-request.php">New Request</a>
+<a href="respond-requests.php">Respond Requests</a>
+<a href="user-requests.php">User Requests</a>
+<a href="about.php">About</a>
+<a href="contact.php">Contact</a>
+<a href="dashboard.php">Dashboard</a>
+<a href="admin-dashboard.php">Admin</a>
+<a href="login.php" id="loginLink">Login</a>
+<a href="login.php" id="logoutLink">Logout</a>
 </div>
 </div>
 
@@ -33,7 +36,7 @@
 <div class="form-col">
 <label for="patient">Patient Name</label>
 <input type="text" id="patient" name="patient" placeholder="Patient name">
-<span class="error" id="patientError"></span>
+<span class="error" id="patientError"><?php echo isset($_SESSION['patientErrMsg']) ? $_SESSION['patientErrMsg'] : ""; $_SESSION['patientErrMsg'] = ""; ?></span>
 </div>
 <div class="form-col">
 <label for="blood">Blood Group</label>
@@ -48,7 +51,7 @@
 <option>AB+</option>
 <option>AB-</option>
 </select>
-<span class="error" id="bloodError"></span>
+<span class="error" id="bloodError"><?php echo isset($_SESSION['bloodErrMsg']) ? $_SESSION['bloodErrMsg'] : ""; $_SESSION['bloodErrMsg'] = ""; ?></span>
 </div>
 </div>
 
@@ -56,7 +59,7 @@
 <div class="form-col">
 <label for="hospital">Hospital Name</label>
 <input type="text" id="hospital" name="hospital" placeholder="Hospital name">
-<span class="error" id="hospitalError"></span>
+<span class="error" id="hospitalError"><?php echo isset($_SESSION['hospitalErrMsg']) ? $_SESSION['hospitalErrMsg'] : ""; $_SESSION['hospitalErrMsg'] = ""; ?></span>
 </div>
 <div class="form-col">
 <label for="district">District</label>
@@ -69,7 +72,7 @@
 <option>Rajshahi</option>
 <option>Barishal</option>
 </select>
-<span class="error" id="districtError"></span>
+<span class="error" id="districtError"><?php echo isset($_SESSION['districtErrMsg']) ? $_SESSION['districtErrMsg'] : ""; $_SESSION['districtErrMsg'] = ""; ?></span>
 </div>
 </div>
 
@@ -77,21 +80,21 @@
 <div class="form-col">
 <label for="dateNeeded">Date Needed</label>
 <input type="date" id="dateNeeded" name="dateNeeded">
-<span class="error" id="dateNeededError"></span>
+<span class="error" id="dateNeededError"><?php echo isset($_SESSION['dateNeededErrMsg']) ? $_SESSION['dateNeededErrMsg'] : ""; $_SESSION['dateNeededErrMsg'] = ""; ?></span>
 </div>
 <div class="form-col">
 <label for="units">Units Needed</label>
 <input type="number" id="units" name="units" min="1" max="10" placeholder="e.g. 2">
-<span class="error" id="unitsError"></span>
+<span class="error" id="unitsError"><?php echo isset($_SESSION['unitsErrMsg']) ? $_SESSION['unitsErrMsg'] : ""; $_SESSION['unitsErrMsg'] = ""; ?></span>
 </div>
 </div>
 
 <label for="contact">Your Contact Number</label>
 <input type="text" id="contact" name="contact" placeholder="01XXXXXXXXX">
-<span class="error" id="contactError"></span>
+<span class="error" id="contactError"><?php echo isset($_SESSION['contactErrMsg']) ? $_SESSION['contactErrMsg'] : ""; $_SESSION['contactErrMsg'] = ""; ?></span>
 
 <p><button class="btn btn-block" type="submit">Submit Request</button></p>
-<p class="ok" id="requestOk"></p>
+<p class="ok" id="requestOk"><?php echo isset($_SESSION['requestOkMsg']) ? $_SESSION['requestOkMsg'] : ""; $_SESSION['requestOkMsg'] = ""; ?></p>
 </form>
 </div>
 

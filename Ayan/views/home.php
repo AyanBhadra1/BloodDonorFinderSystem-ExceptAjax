@@ -1,3 +1,10 @@
+<?php
+session_start();
+if (!isset($_SESSION["requests"]) || !isset($_SESSION["announcements"]) || !isset($_SESSION["camps"])) {
+	header("Location: ../controllers/HomeIndexController.php");
+	exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,17 +17,17 @@
 <div class="topnav">
 <span class="brand">Blood Donor Finder</span>
 <div class="links">
-<a href="home.html">Home</a>
-<a href="donors.html">Find Donor</a>
-<a href="blood-request.html">New Request</a>
-<a href="respond-requests.html">Respond Requests</a>
-<a href="user-requests.html">User Requests</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-<a href="dashboard.html">Dashboard</a>
-<a href="admin-dashboard.html">Admin</a>
-<a href="login.html" id="loginLink">Login</a>
-<a href="login.html" id="logoutLink">Logout</a>
+<a href="home.php">Home</a>
+<a href="donors.php">Find Donor</a>
+<a href="blood-request.php">New Request</a>
+<a href="respond-requests.php">Respond Requests</a>
+<a href="user-requests.php">User Requests</a>
+<a href="about.php">About</a>
+<a href="contact.php">Contact</a>
+<a href="dashboard.php">Dashboard</a>
+<a href="admin-dashboard.php">Admin</a>
+<a href="login.php" id="loginLink">Login</a>
+<a href="login.php" id="logoutLink">Logout</a>
 </div>
 </div>
 
@@ -28,26 +35,26 @@
 <div class="hero-inner">
 <h2>Find Blood Donors, Save Lives</h2>
 <p>A simple platform to connect people in need with generous blood donors.</p>
-<p><a class="btn" href="blood-request.html">Request Blood</a></p>
+<p><a class="btn" href="blood-request.php">Request Blood</a></p>
 </div>
 </div>
 
 <main>
 <div class="row">
 <div class="card link-card tint-red">
-<h3><a href="blood-request.html">Request Blood</a></h3>
+<h3><a href="blood-request.php">Request Blood</a></h3>
 <p>Need blood urgently? Post a request.</p>
 </div>
 <div class="card link-card tint-blue">
-<h3><a href="donors.html">Find Donor</a></h3>
+<h3><a href="donors.php">Find Donor</a></h3>
 <p>Search the donor directory.</p>
 </div>
 <div class="card link-card tint-green">
-<h3><a href="signup.html">Become a Donor</a></h3>
+<h3><a href="signup.php">Become a Donor</a></h3>
 <p>Join us and save lives.</p>
 </div>
 <div class="card link-card tint-purple">
-<h3><a href="eligibility.html">When Can I Donate?</a></h3>
+<h3><a href="eligibility.php">When Can I Donate?</a></h3>
 <p>Check your eligibility.</p>
 </div>
 </div>
@@ -68,18 +75,18 @@
 
 <div class="card">
 <h3>Urgent Requests Right Now</h3>
-<p id="urgentText"></p>
-<p><a href="respond-requests.html">See all live requests</a></p>
+<p id="urgentText"><?php $pending = 0; foreach ($_SESSION["requests"] as $request) { if ($request["status"] === "Pending") { $pending++; } } echo $pending . " blood request(s) waiting for a donor right now."; ?></p>
+<p><a href="respond-requests.php">See all live requests</a></p>
 </div>
 
 <div class="card">
 <h3>Announcements</h3>
-<div id="homeAnnouncements"></div>
+<div id="homeAnnouncements"><?php if (empty($_SESSION["announcements"])) { echo "No announcements yet."; } foreach ($_SESSION["announcements"] as $announcement) { echo "<div><p><strong>" . htmlspecialchars($announcement["title"]) . "</strong></p><p>" . htmlspecialchars($announcement["message"]) . "</p></div>"; } ?></div>
 </div>
 
 <div class="card">
 <h3>Blood Camps & Events</h3>
-<div id="homeCamps"></div>
+<div id="homeCamps"><?php if (empty($_SESSION["camps"])) { echo "No blood camps scheduled yet."; } foreach ($_SESSION["camps"] as $camp) { echo "<div><p><strong>" . htmlspecialchars($camp["name"]) . "</strong></p><p>" . htmlspecialchars($camp["district"]) . " - " . htmlspecialchars($camp["camp_date"]) . "</p></div>"; } ?></div>
 </div>
 
 <div class="card">
@@ -87,7 +94,7 @@
 <form id="alertForm" action="../controllers/SubscribeController.php" method="post" novalidate>
 <label for="alertEmail">Email</label>
 <input type="text" id="alertEmail" name="alertEmail" placeholder="you@example.com">
-<span class="error" id="alertEmailError"></span>
+<span class="error" id="alertEmailError"><?php echo isset($_SESSION['alertEmailErrMsg']) ? $_SESSION['alertEmailErrMsg'] : ""; $_SESSION['alertEmailErrMsg'] = ""; ?></span>
 <label for="alertBlood">Blood group you want alerts for</label>
 <select id="alertBlood" name="alertBlood">
 <option value="">Select blood group</option>
@@ -100,9 +107,9 @@
 <option>AB+</option>
 <option>AB-</option>
 </select>
-<span class="error" id="alertBloodError"></span>
+<span class="error" id="alertBloodError"><?php echo isset($_SESSION['alertBloodErrMsg']) ? $_SESSION['alertBloodErrMsg'] : ""; $_SESSION['alertBloodErrMsg'] = ""; ?></span>
 <p><button class="btn" type="submit">Subscribe</button></p>
-<p class="ok" id="alertOk"></p>
+<p class="ok" id="alertOk"><?php echo isset($_SESSION['alertOkMsg']) ? $_SESSION['alertOkMsg'] : ""; $_SESSION['alertOkMsg'] = ""; ?></p>
 </form>
 </div>
 </main>
@@ -115,16 +122,9 @@
 var buttons = document.getElementById("groupButtons").getElementsByTagName("button");
 for (var i = 0; i < buttons.length; i++) {
   buttons[i].addEventListener("click", function () {
-    window.location.href = "donors.html?blood=" + encodeURIComponent(this.getAttribute("data-blood"));
+    window.location.href = "donors.php?blood=" + encodeURIComponent(this.getAttribute("data-blood"));
   });
 }
-
-var pending = 0;
-for (var j = 0; j < requests.length; j++) {
-  if (requests[j].status === "Pending") { pending++; }
-}
-document.getElementById("urgentText").textContent =
-  pending + " blood request(s) waiting for a donor right now.";
 
 document.getElementById("alertForm").addEventListener("submit", function (event) {
   var emailOk = validEmail("alertEmail");
@@ -140,42 +140,6 @@ if (alertMsg === "alert-error" || alertMsg === "form-error") {
   document.getElementById("alertOk").textContent = "Please fill up all the fields properly.";
 }
 
-function showHomeAnnouncements() {
-  var box = document.getElementById("homeAnnouncements");
-  box.innerHTML = "";
-  if (announcements.length === 0) {
-    box.textContent = "No announcements yet.";
-    return;
-  }
-  for (var i = 0; i < announcements.length; i++) {
-    var a = announcements[i];
-    var item = document.createElement("div");
-    item.innerHTML =
-      "<p><strong>" + a.title + "</strong></p>" +
-      "<p>" + a.text + "</p>";
-    box.appendChild(item);
-  }
-}
-
-function showHomeCamps() {
-  var box = document.getElementById("homeCamps");
-  box.innerHTML = "";
-  if (camps.length === 0) {
-    box.textContent = "No blood camps scheduled yet.";
-    return;
-  }
-  for (var i = 0; i < camps.length; i++) {
-    var c = camps[i];
-    var item = document.createElement("div");
-    item.innerHTML =
-      "<p><strong>" + c.name + "</strong></p>" +
-      "<p>" + c.district + " - " + c.date + "</p>";
-    box.appendChild(item);
-  }
-}
-
-showHomeAnnouncements();
-showHomeCamps();
 </script>
 <footer><p>Created by Aniruddha Bhadra Ayan</p></footer>
 </body>

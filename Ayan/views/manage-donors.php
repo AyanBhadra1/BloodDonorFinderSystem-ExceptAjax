@@ -1,9 +1,5 @@
 <?php
 session_start();
-if (!isset($_SESSION["email"])) {
-	header("Location: ../views/home.php");
-	exit();
-}
 if (!isset($_SESSION["donors"])) {
 	header("Location: ../controllers/ManageDonorsIndexController.php");
 	exit();

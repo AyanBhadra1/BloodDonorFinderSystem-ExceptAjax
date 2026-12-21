@@ -2,17 +2,39 @@
 
 session_start();
 
-$_SESSION["patientErrMsg"] = "";
-$_SESSION["bloodErrMsg"] = "";
-$_SESSION["hospitalErrMsg"] = "";
-$_SESSION["districtErrMsg"] = "";
-$_SESSION["dateNeededErrMsg"] = "";
-$_SESSION["unitsErrMsg"] = "";
-$_SESSION["contactErrMsg"] = "";
-$_SESSION["requestOkMsg"] = "";
-$_SESSION["globalErrMsg"] = "";
+if (!isset($_SESSION["patientErrMsg"])) {
+	$_SESSION["patientErrMsg"] = "";
+}
+if (!isset($_SESSION["bloodErrMsg"])) {
+	$_SESSION["bloodErrMsg"] = "";
+}
+if (!isset($_SESSION["hospitalErrMsg"])) {
+	$_SESSION["hospitalErrMsg"] = "";
+}
+if (!isset($_SESSION["districtErrMsg"])) {
+	$_SESSION["districtErrMsg"] = "";
+}
+if (!isset($_SESSION["dateNeededErrMsg"])) {
+	$_SESSION["dateNeededErrMsg"] = "";
+}
+if (!isset($_SESSION["unitsErrMsg"])) {
+	$_SESSION["unitsErrMsg"] = "";
+}
+if (!isset($_SESSION["contactErrMsg"])) {
+	$_SESSION["contactErrMsg"] = "";
+}
+if (!isset($_SESSION["requestOkMsg"])) {
+	$_SESSION["requestOkMsg"] = "";
+}
+if (!isset($_SESSION["globalErrMsg"])) {
+	$_SESSION["globalErrMsg"] = "";
+}
 
-header("Location: ../views/blood-request.php");
+$view = "../views/blood-request.php";
+if (isset($_GET["msg"])) {
+	$view = $view . "?msg=" . $_GET["msg"];
+}
+header("Location: " . $view);
 exit();
 
 ?>

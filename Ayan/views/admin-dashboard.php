@@ -1,9 +1,5 @@
 <?php
 session_start();
-if (!isset($_SESSION["email"])) {
-	header("Location: ../views/home.php");
-	exit();
-}
 if (!isset($_SESSION["donors"]) || !isset($_SESSION["requests"]) || !isset($_SESSION["hospitals"]) || !isset($_SESSION["announcements"]) || !isset($_SESSION["camps"])) {
 	header("Location: ../controllers/AdminDashboardIndexController.php");
 	exit();

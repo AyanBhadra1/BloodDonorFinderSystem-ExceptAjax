@@ -21,20 +21,20 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 		if (empty($phone)) {
 			$_SESSION['hospitalPhoneErrMsg'] = "Please fill up the contact number properly";
 		}
-		header("Location: ../views/admin-dashboard.php?msg=hospital-error");
+		header("Location: AdminDashboardIndexController.php?msg=hospital-error");
 		exit();
 	}
 	else {
 		require_once __DIR__ . "/../models/Hospital.php";
 		saveHospital($name, $district, $phone);
 		$_SESSION['hospitalOkMsg'] = "Hospital added.";
-		header("Location: ../views/admin-dashboard.php?msg=hospital-saved");
+		header("Location: AdminDashboardIndexController.php?msg=hospital-saved");
 		exit();
 	}
 }
 else {
 	$_SESSION['globalErrMsg'] = "Something went wrong";
-	header("Location: ../views/admin-dashboard.php?msg=form-error");
+	header("Location: AdminDashboardIndexController.php?msg=form-error");
 	exit();
 }
 ?>

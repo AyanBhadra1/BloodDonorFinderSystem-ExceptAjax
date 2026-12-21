@@ -9,12 +9,24 @@ session_start();
 $_SESSION["requests"] = getAllRequests();
 $_SESSION["announcements"] = getAllAnnouncements();
 $_SESSION["camps"] = getAllCamps();
-$_SESSION["alertEmailErrMsg"] = "";
-$_SESSION["alertBloodErrMsg"] = "";
-$_SESSION["alertOkMsg"] = "";
-$_SESSION["globalErrMsg"] = "";
+if (!isset($_SESSION["alertEmailErrMsg"])) {
+	$_SESSION["alertEmailErrMsg"] = "";
+}
+if (!isset($_SESSION["alertBloodErrMsg"])) {
+	$_SESSION["alertBloodErrMsg"] = "";
+}
+if (!isset($_SESSION["alertOkMsg"])) {
+	$_SESSION["alertOkMsg"] = "";
+}
+if (!isset($_SESSION["globalErrMsg"])) {
+	$_SESSION["globalErrMsg"] = "";
+}
 
-header("Location: ../views/home.php");
+$view = "../views/home.php";
+if (isset($_GET["msg"])) {
+	$view = $view . "?msg=" . $_GET["msg"];
+}
+header("Location: " . $view);
 exit();
 
 ?>
